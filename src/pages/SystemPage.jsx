@@ -1,364 +1,186 @@
-import React, { useEffect, useRef } from 'react';
+import React, { useEffect, useLayoutEffect, useRef } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { Link } from '../lib/router';
-import { revealDuration, revealStagger, softerEase } from '../lib/scrollPace';
+import Footer from '../components/Footer';
 import './system.css';
 
 gsap.registerPlugin(ScrollTrigger);
 
-export default function SystemPage() {
-  const heroRef = useRef(null);
+const PAGE_TITLE = 'What we do | Manifest Tech Media';
 
-  const pillars = [
-    {
-      id: '01',
-      title: 'Paid Acquisition',
-      desc: "We don't just run ads — we build acquisition engines tuned to your actual unit economics, so every dollar spent is a dollar with a job to do.",
-      subtitle: 'Meta · Google · TikTok Ads · Scale'
-    },
-    {
-      id: '02',
-      title: 'Funnel & Conversion Optimization',
-      desc: 'Traffic means nothing if it leaks. We rebuild the path from click to customer so fewer people fall through the cracks at every step.',
-      subtitle: 'High-Converting VSLs · CRO Engine'
-    },
-    {
-      id: '03',
-      title: 'Call Booking & Appointment Systems',
-      desc: "Leads that don't show up aren't leads. We engineer booking and follow-up systems that turn interest into calendar time — automatically.",
-      subtitle: 'Calendar Automation · Qualified Pipeline'
-    },
-    {
-      id: '04',
-      title: 'Revenue Optimization',
-      desc: 'The system doesn\'t stop at the sale. We tighten pricing, retention, and lifecycle touchpoints so the same acquisition spend compounds into more revenue over time.',
-      subtitle: 'CPA Protection · LTV Expansion'
-    }
-  ];
+const services = [
+  {
+    number: '01',
+    title: 'Ads',
+    slug: 'ads',
+    statement: 'We put you in front of the right people.',
+    paragraph:
+      'We run your ads on Instagram, Facebook, Google, and LinkedIn so the people most likely to buy see your offer. No more guessing who to reach.'
+  },
+  {
+    number: '02',
+    title: 'Funnels',
+    slug: 'funnels',
+    statement: 'We give them a clear path to buying.',
+    paragraph:
+      'A funnel is the page someone lands on after clicking your ad. We build it so they understand what you sell, trust it, and either buy or book a call.'
+  },
+  {
+    number: '03',
+    title: 'Email automations',
+    slug: 'email-automations',
+    statement: 'We follow up so nobody slips away.',
+    paragraph:
+      'Most people don’t buy the first time they see you. Automatic emails remind them, answer their doubts, and bring them back, without you sending anything by hand.'
+  },
+  {
+    number: '04',
+    title: 'AI automations',
+    slug: 'ai-automations',
+    statement: 'We put the repetitive work on autopilot.',
+    paragraph:
+      'AI assistants reply to new leads, ask the right questions, book calls, and keep your records updated, day and night. No enquiry sits waiting until morning.'
+  },
+  {
+    number: '05',
+    title: 'Social media',
+    slug: 'social-media',
+    statement: 'We keep you visible every day.',
+    paragraph:
+      'We plan and create your posts and reels, so when someone checks you out after seeing an ad, they find an active page that looks credible.'
+  },
+  {
+    number: '06',
+    title: 'Personal branding',
+    slug: 'personal-branding',
+    statement: 'We make people trust you before they talk to you.',
+    paragraph:
+      'We shape how you show up online, your story, your voice, your face, so you become the name people choose over the competition.'
+  }
+];
+
+export default function SystemPage() {
+  const rootRef = useRef(null);
+
+  // Page title (restored on unmount)
+  useEffect(() => {
+    const previous = document.title;
+    document.title = PAGE_TITLE;
+    return () => {
+      document.title = previous;
+    };
+  }, []);
+
+  // Always start at the top, via Lenis.
+  useLayoutEffect(() => {
+    if (window.lenis) window.lenis.scrollTo(0, { immediate: true });
+    else window.scrollTo(0, 0);
+  }, []);
 
   useEffect(() => {
-    const mm = gsap.matchMedia();
+    const root = rootRef.current;
+    if (!root) return undefined;
 
-    mm.add(
-      {
-        isMotionAllowed: '(prefers-reduced-motion: no-preference)'
-      },
-      (context) => {
-        const { isMotionAllowed } = context.conditions;
+    const ctx = gsap.context(() => {
+      const mm = gsap.matchMedia();
+      mm.add('(prefers-reduced-motion: no-preference)', () => {
+        const ease = 'power3.out';
 
-        if (isMotionAllowed && heroRef.current) {
-          gsap.from(heroRef.current.querySelectorAll('.hero-animate'), {
-            y: 30,
-            opacity: 0,
-            duration: revealDuration(0.8),
-            stagger: revealStagger(0.15),
-            ease: softerEase('power3.out')
+        // Hero: each word slides up from a masked wrapper, once.
+        gsap.from('.sys-h1-word', {
+          yPercent: 110,
+          duration: 1,
+          ease,
+          stagger: 0.12,
+          delay: 0.1
+        });
+        gsap.from('.sys-hero-intro', {
+          opacity: 0,
+          y: 16,
+          duration: 0.9,
+          ease,
+          delay: 0.65
+        });
+
+        // Items: rule draws left to right, then label, statement, paragraph rise.
+        gsap.utils.toArray('.sys-row').forEach((row) => {
+          const tl = gsap.timeline({
+            scrollTrigger: { trigger: row, start: 'top 85%', once: true }
           });
-        }
-      }
-    );
+          tl.from(row.querySelector('.sys-rule'), {
+            scaleX: 0,
+            transformOrigin: 'left center',
+            duration: 0.9,
+            ease
+          })
+            .from(
+              row.querySelector('.sys-label'),
+              { y: 24, opacity: 0, duration: 0.8, ease },
+              '-=0.55'
+            )
+            .from(
+              row.querySelector('.sys-statement'),
+              { y: 24, opacity: 0, duration: 0.8, ease },
+              '-=0.55'
+            )
+            .from(
+              row.querySelector('.sys-paragraph'),
+              { y: 24, opacity: 0, duration: 0.8, ease },
+              '-=0.55'
+            );
+        });
+      });
+    }, root);
 
-    return () => mm.revert();
+    const raf = requestAnimationFrame(() => ScrollTrigger.refresh());
+
+    return () => {
+      cancelAnimationFrame(raf);
+      ctx.revert(); // kills this page's tweens and ScrollTriggers
+    };
   }, []);
 
   return (
-    <div style={{ backgroundColor: 'var(--color-bg)', color: 'var(--color-text)', minHeight: '100vh', width: '100%', overflowX: 'hidden' }}>
-      
-      {/* 1. Page Hero Section */}
-      <section
-        ref={heroRef}
-        style={{
-          position: 'relative',
-          padding: '160px 2.5rem 120px',
-          backgroundColor: 'var(--color-bg)',
-          borderBottom: '1px solid rgba(0, 0, 0, 0.08)',
-          boxSizing: 'border-box'
-        }}
-      >
-        <div className="container" style={{ maxWidth: '1140px', margin: '0 auto' }}>
-          
-          {/* Main Heading */}
-          <h1
-            className="hero-animate"
-            style={{
-              fontFamily: 'var(--font-intro)',
-              fontSize: 'clamp(3.8rem, 9vw, 8rem)',
-              fontWeight: 900,
-              letterSpacing: '-0.04em',
-              lineHeight: 0.92,
-              color: '#FFFFFF',
-              margin: '0 0 4rem 0',
-              textTransform: 'uppercase'
-            }}
-          >
-            WHAT WE DO
-          </h1>
-
-          {/* Sparse Opening Statement Blocks */}
-          <div style={{ display: 'flex', flexDirection: 'column', gap: '3.5rem', maxWidth: '840px' }}>
-            
-            {/* Sub-block 1 */}
-            <div className="hero-animate" style={{ borderLeft: '2px solid #B08D57', paddingLeft: '1.8rem' }}>
-              <span
-                style={{
-                  fontFamily: 'var(--font-mono)',
-                  fontSize: '0.82rem',
-                  fontWeight: 700,
-                  letterSpacing: '0.22em',
-                  textTransform: 'uppercase',
-                  color: '#B08D57',
-                  display: 'block',
-                  marginBottom: '0.6rem'
-                }}
-              >
-                — THE SYSTEM
-              </span>
-              <p
-                style={{
-                  fontSize: 'clamp(1.5rem, 3vw, 2.4rem)',
-                  fontWeight: 700,
-                  letterSpacing: '-0.02em',
-                  lineHeight: 1.25,
-                  color: 'rgba(255, 255, 255, 0.95)',
-                  margin: 0
-                }}
-              >
-                We build the infrastructure behind growth.
-              </p>
-            </div>
-
-            {/* Sub-block 2 */}
-            <div className="hero-animate" style={{ borderLeft: '2px solid #7A2331', paddingLeft: '1.8rem' }}>
-              <span
-                style={{
-                  fontFamily: 'var(--font-mono)',
-                  fontSize: '0.82rem',
-                  fontWeight: 700,
-                  letterSpacing: '0.22em',
-                  textTransform: 'uppercase',
-                  color: '#B08D57',
-                  display: 'block',
-                  marginBottom: '0.6rem'
-                }}
-              >
-                — THE REVENUE SYSTEM
-              </span>
-              <p
-                style={{
-                  fontSize: 'clamp(1.5rem, 3vw, 2.4rem)',
-                  fontWeight: 700,
-                  letterSpacing: '-0.02em',
-                  lineHeight: 1.25,
-                  color: 'rgba(255, 255, 255, 0.95)',
-                  margin: 0
-                }}
-              >
-                We connect acquisition to revenue.
-              </p>
-            </div>
-
-          </div>
-
-        </div>
-      </section>
-
-      {/* 2. The Four Pillars Section */}
-      <section
-        style={{
-          padding: '120px 2.5rem',
-          backgroundColor: '#0F1017',
-          borderBottom: '1px solid rgba(255, 255, 255, 0.08)',
-          boxSizing: 'border-box'
-        }}
-      >
-        <div className="container" style={{ maxWidth: '1140px', margin: '0 auto' }}>
-          
-          <div style={{ marginBottom: '4rem' }}>
-            <span
-              style={{
-                fontFamily: 'var(--font-mono)',
-                fontSize: '0.8rem',
-                fontWeight: 700,
-                letterSpacing: '0.2em',
-                textTransform: 'uppercase',
-                color: '#B08D57',
-                display: 'block',
-                marginBottom: '0.8rem'
-              }}
-            >
-              CORE CAPABILITIES
+    <div ref={rootRef} className="sys-page">
+      <section className="sys-hero">
+        <h1 className="sys-h1">
+          <span className="sys-h1-line">
+            <span className="sys-h1-word">What</span>
+          </span>{' '}
+          <span className="sys-h1-line">
+            <span className="sys-h1-word">we</span>
+          </span>{' '}
+          <span className="sys-h1-line">
+            <span className="sys-h1-word">
+              do<span className="sys-dot" aria-hidden="true">.</span>
             </span>
-            <h2
-              style={{
-                fontSize: 'clamp(2.2rem, 4.5vw, 3.8rem)',
-                fontWeight: 800,
-                letterSpacing: '-0.03em',
-                color: '#FFFFFF',
-                margin: 0
-              }}
-            >
-              Four Pillars of Revenue Engineering
-            </h2>
-          </div>
+          </span>
+        </h1>
+        <p className="sys-hero-intro">
+          Everything it takes to get customers, in one place.
+        </p>
+      </section>
 
-          {/* 2x2 Grid Layout for Pillars */}
-          <div
-            style={{
-              display: 'grid',
-              gridTemplateColumns: 'repeat(auto-fit, minmax(340px, 1fr))',
-              gap: '2.5rem'
-            }}
-          >
-            {pillars.map((pillar) => (
-              <div
-                key={pillar.id}
-                className="system-card"
-                style={{
-                  backgroundColor: '#161824',
-                  border: '1px solid rgba(255, 255, 255, 0.12)',
-                  borderRadius: '24px',
-                  padding: '3rem 2.5rem',
-                  display: 'flex',
-                  flexDirection: 'column',
-                  justifyContent: 'space-between',
-                  boxShadow: '0 20px 50px rgba(0, 0, 0, 0.4)',
-                  boxSizing: 'border-box',
-                  position: 'relative',
-                  overflow: 'hidden',
-                  transition: 'transform 0.35s ease, border-color 0.35s ease'
-                }}
-              >
-                {/* Index Tag */}
-                <div
-                  style={{
-                    display: 'flex',
-                    alignItems: 'center',
-                    justifyContent: 'space-between',
-                    marginBottom: '2rem'
-                  }}
-                >
-                  <span
-                    style={{
-                      fontFamily: 'var(--font-mono)',
-                      fontSize: '0.88rem',
-                      fontWeight: 800,
-                      color: '#B08D57',
-                      letterSpacing: '0.15em',
-                      padding: '0.4rem 0.9rem',
-                      backgroundColor: 'rgba(15, 16, 23, 0.75)',
-                      borderRadius: '9999px',
-                      border: '1px solid rgba(176, 141, 87, 0.3)'
-                    }}
-                  >
-                    [{pillar.id}]
-                  </span>
-
-                  <span
-                    style={{
-                      fontFamily: 'var(--font-mono)',
-                      fontSize: '0.75rem',
-                      fontWeight: 700,
-                      color: 'rgba(255, 255, 255, 0.45)',
-                      letterSpacing: '0.12em',
-                      textTransform: 'uppercase'
-                    }}
-                  >
-                    {pillar.subtitle}
-                  </span>
-                </div>
-
-                <div>
-                  <h3
-                    style={{
-                      fontSize: 'clamp(1.6rem, 2.5vw, 2.2rem)',
-                      fontWeight: 800,
-                      color: '#FFFFFF',
-                      lineHeight: 1.2,
-                      marginBottom: '1.2rem',
-                      letterSpacing: '-0.02em'
-                    }}
-                  >
-                    {pillar.title}
-                  </h3>
-
-                  <p
-                    style={{
-                      fontSize: '1rem',
-                      color: 'rgba(255, 255, 255, 0.75)',
-                      lineHeight: 1.65,
-                      margin: 0
-                    }}
-                  >
-                    {pillar.desc}
-                  </p>
-                </div>
-
+      <ol className="sys-list">
+        {services.map((s) => (
+          <li key={s.slug} className="sys-row" data-slug={s.slug}>
+            <div className="sys-rule" aria-hidden="true" />
+            <div className="sys-row-inner">
+              <div className="sys-label">
+                <span className="sys-num">{s.number}</span>
+                <h2 className="sys-title">{s.title}</h2>
               </div>
-            ))}
-          </div>
+              <div className="sys-body">
+                <p className="sys-statement">{s.statement}</p>
+                <p className="sys-paragraph">{s.paragraph}</p>
+              </div>
+            </div>
+          </li>
+        ))}
+      </ol>
+      <div className="sys-end-rule" aria-hidden="true" />
 
-        </div>
-      </section>
-
-      {/* 3. Closing CTA Section */}
-      <section
-        style={{
-          padding: '140px 2.5rem',
-          backgroundColor: '#0F1017',
-          textAlign: 'center',
-          boxSizing: 'border-box'
-        }}
-      >
-        <div className="container" style={{ maxWidth: '800px', margin: '0 auto' }}>
-          
-          <h2
-            style={{
-              fontSize: 'clamp(2.8rem, 6vw, 4.8rem)',
-              fontWeight: 900,
-              letterSpacing: '-0.04em',
-              color: '#FFFFFF',
-              marginBottom: '2.5rem',
-              textTransform: 'uppercase'
-            }}
-          >
-            Build the system.
-          </h2>
-
-          <Link
-            href="/book"
-            style={{
-              display: 'inline-block',
-              backgroundColor: '#7A2331',
-              color: '#FFFFFF',
-              borderRadius: '9999px',
-              padding: '1.2rem 2.8rem',
-              fontSize: '0.9rem',
-              fontWeight: 800,
-              letterSpacing: '0.15em',
-              textTransform: 'uppercase',
-              textDecoration: 'none',
-              boxShadow: '0 10px 30px rgba(122, 35, 49, 0.35)',
-              transition: 'transform 0.3s ease, backgroundColor 0.3s ease'
-            }}
-            className="cta-button-hover"
-          >
-            Book a Strategy Call
-          </Link>
-
-        </div>
-      </section>
-
-      <style>{`
-        .system-card:hover {
-          border-color: #7A2331 !important;
-          transform: translateY(-6px);
-        }
-        .cta-button-hover:hover {
-          background-color: #962c3e !important;
-          transform: translateY(-2px);
-        }
-      `}</style>
+      <Footer />
     </div>
   );
 }

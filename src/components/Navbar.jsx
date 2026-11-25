@@ -60,7 +60,8 @@ export default function Navbar({ onScheduleCall }) {
     { label: 'About', target: '/about' }
   ];
 
-  const isLinkActive = (target) => pathname === target;
+  const isLinkActive = (target) =>
+    pathname === target || (target === '/services' && pathname === '/system');
 
   const closeMenu = () => setMobileMenuOpen(false);
 
