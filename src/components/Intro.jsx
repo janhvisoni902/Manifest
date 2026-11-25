@@ -14,16 +14,7 @@ export default function Intro({ onComplete, onFinished, onSkip }) {
   const handleFinishRef = useRef(handleFinish);
   handleFinishRef.current = handleFinish;
 
-  const handleSkipClick = () => {
-    if (tlRef.current) {
-      tlRef.current.kill();
-    }
-    if (onSkip) {
-      onSkip();
-    } else if (handleFinishRef.current) {
-      handleFinishRef.current();
-    }
-  };
+
 
   useEffect(() => {
     const tl = gsap.timeline({
@@ -120,52 +111,7 @@ export default function Intro({ onComplete, onFinished, onSkip }) {
         </span>
       </div>
 
-      {/* Skip Intro Button */}
-      <button
-        type="button"
-        onClick={handleSkipClick}
-        aria-label="Skip intro animation"
-        style={{
-          position: 'fixed',
-          bottom: '32px',
-          right: '32px',
-          zIndex: 100000,
-          background: 'rgba(255, 255, 255, 0.08)',
-          border: '1px solid rgba(255, 255, 255, 0.2)',
-          borderRadius: '9999px',
-          color: 'rgba(255, 255, 255, 0.85)',
-          padding: '0.45rem 1rem',
-          fontFamily: 'var(--font-mono, monospace)',
-          fontSize: '0.75rem',
-          fontWeight: 700,
-          letterSpacing: '0.12em',
-          textTransform: 'uppercase',
-          cursor: 'pointer',
-          display: 'flex',
-          alignItems: 'center',
-          gap: '6px',
-          transition: 'all 0.2s ease',
-          outline: 'none'
-        }}
-        onMouseEnter={(e) => {
-          e.currentTarget.style.backgroundColor = 'rgba(255, 255, 255, 0.16)';
-          e.currentTarget.style.color = '#FFFFFF';
-        }}
-        onMouseLeave={(e) => {
-          e.currentTarget.style.backgroundColor = 'rgba(255, 255, 255, 0.08)';
-          e.currentTarget.style.color = 'rgba(255, 255, 255, 0.85)';
-        }}
-        onFocus={(e) => {
-          e.currentTarget.style.outline = '2px solid #BAE6FD';
-          e.currentTarget.style.outlineOffset = '2px';
-        }}
-        onBlur={(e) => {
-          e.currentTarget.style.outline = 'none';
-        }}
-      >
-        <span>Skip intro</span>
-        <span aria-hidden="true">→</span>
-      </button>
+
 
       {/* Giant Background Counter */}
       <div

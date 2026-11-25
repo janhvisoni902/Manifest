@@ -3,6 +3,7 @@ import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { Link } from '../lib/router';
 import { revealDuration, revealStagger, softerEase } from '../lib/scrollPace';
+import './system.css';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -62,7 +63,7 @@ export default function SystemPage() {
   }, []);
 
   return (
-    <div style={{ backgroundColor: '#0F1017', color: '#FFFFFF', minHeight: '100vh', width: '100%', overflowX: 'hidden' }}>
+    <div style={{ backgroundColor: 'var(--color-bg)', color: 'var(--color-text)', minHeight: '100vh', width: '100%', overflowX: 'hidden' }}>
       
       {/* 1. Page Hero Section */}
       <section
@@ -70,8 +71,8 @@ export default function SystemPage() {
         style={{
           position: 'relative',
           padding: '160px 2.5rem 120px',
-          backgroundColor: '#0F1017',
-          borderBottom: '1px solid rgba(255, 255, 255, 0.08)',
+          backgroundColor: 'var(--color-bg)',
+          borderBottom: '1px solid rgba(0, 0, 0, 0.08)',
           boxSizing: 'border-box'
         }}
       >

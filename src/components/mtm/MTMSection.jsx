@@ -200,7 +200,7 @@ export default function MTMSection({ sequenceState }) {
             willChange: 'transform, opacity'
           }}
         >
-          REVENUE ARCHITECTURE · ENTERPRISE GROWTH ENGINES
+          We turn clicks into customers.
         </p>
 
         <p
@@ -217,7 +217,7 @@ export default function MTMSection({ sequenceState }) {
             willChange: 'transform, opacity'
           }}
         >
-          We build and run revenue systems for US businesses: ads, funnels, CRM and AI follow-up, working as one engine that turns ad spend into booked sales calls.
+          We run your ads, funnels, email automations, AI automations, social media, and personal brand under one roof, so every channel feeds the next sale.
         </p>
 
         <div
@@ -264,7 +264,7 @@ export default function MTMSection({ sequenceState }) {
               letterSpacing: '0.02em'
             }}
           >
-            Free strategy call. We'll show you where your funnel is leaking.
+            
           </p>
         </div>
       </div>

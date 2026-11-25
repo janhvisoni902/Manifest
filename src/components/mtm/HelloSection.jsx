@@ -19,8 +19,8 @@ export default function HelloSection() {
     { text: 'MEDIA.', breakAfter: false }
   ];
 
-  const statementText =
-    'We help US businesses turn paid traffic into predictable, scalable revenue — aligning every dollar with real backend growth.';
+    const statementText =
+      'No. 1 Customer Acquisition Company, We help Global businesses turn paid traffic into predictable, scalable revenue - aligning every dollar with real backend growth.';
   const statementWords = statementText.split(' ');
 
   useEffect(() => {
@@ -118,6 +118,8 @@ export default function HelloSection() {
         display: 'flex',
         flexDirection: 'column',
         justifyContent: 'center',
+        alignItems: 'center',
+        textAlign: 'center',
         padding: 'clamp(40px, 6vh, 80px) 2.5rem',
         boxSizing: 'border-box'
       }}

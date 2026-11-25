@@ -206,52 +206,53 @@ export default function AngelVideo({ play, onEnded, onSkip, maxDurationMs = 1500
         }}
       />
 
-      {/* Top Right Skip Intro Button */}
-      <button
-        type="button"
-        onClick={handleSkipClick}
-        aria-label="Skip intro video"
-        style={{
-          position: 'absolute',
-          top: '32px',
-          right: '32px',
-          zIndex: 10,
-          background: 'rgba(0, 0, 0, 0.55)',
-          border: '1px solid rgba(255, 255, 255, 0.25)',
-          borderRadius: '9999px',
-          color: 'rgba(255, 255, 255, 0.88)',
-          padding: '0.45rem 1rem',
-          fontFamily: 'var(--font-mono, monospace)',
-          fontSize: '0.75rem',
-          fontWeight: 700,
-          letterSpacing: '0.12em',
-          textTransform: 'uppercase',
-          cursor: 'pointer',
-          display: 'flex',
-          alignItems: 'center',
-          gap: '6px',
-          transition: 'all 0.2s ease',
-          outline: 'none'
-        }}
-        onMouseEnter={(e) => {
-          e.currentTarget.style.backgroundColor = 'rgba(0, 0, 0, 0.8)';
-          e.currentTarget.style.color = '#FFFFFF';
-        }}
-        onMouseLeave={(e) => {
-          e.currentTarget.style.backgroundColor = 'rgba(0, 0, 0, 0.55)';
-          e.currentTarget.style.color = 'rgba(255, 255, 255, 0.88)';
-        }}
-        onFocus={(e) => {
-          e.currentTarget.style.outline = '2px solid #FFFFFF';
-          e.currentTarget.style.outlineOffset = '2px';
-        }}
-        onBlur={(e) => {
-          e.currentTarget.style.outline = 'none';
-        }}
-      >
-        <span>Skip intro</span>
-        <span aria-hidden="true">→</span>
-      </button>
+{play && (
+        <button
+          type="button"
+          onClick={handleSkipClick}
+          aria-label="Skip intro"
+          style={{
+            position: 'absolute',
+            top: '32px',
+            right: '32px',
+            zIndex: 10,
+            background: 'rgba(0, 0, 0, 0.55)',
+            border: '1px solid rgba(255, 255, 255, 0.25)',
+            borderRadius: '9999px',
+            color: 'rgba(255, 255, 255, 0.88)',
+            padding: '0.45rem 1rem',
+            fontFamily: 'var(--font-mono, monospace)',
+            fontSize: '0.75rem',
+            fontWeight: 700,
+            letterSpacing: '0.12em',
+            textTransform: 'uppercase',
+            cursor: 'pointer',
+            display: 'flex',
+            alignItems: 'center',
+            gap: '6px',
+            transition: 'all 0.2s ease',
+            outline: 'none'
+          }}
+          onMouseEnter={(e) => {
+            e.currentTarget.style.backgroundColor = 'rgba(0, 0, 0, 0.8)';
+            e.currentTarget.style.color = '#FFFFFF';
+          }}
+          onMouseLeave={(e) => {
+            e.currentTarget.style.backgroundColor = 'rgba(0, 0, 0, 0.55)';
+            e.currentTarget.style.color = 'rgba(255, 255, 255, 0.88)';
+          }}
+          onFocus={(e) => {
+            e.currentTarget.style.outline = '2px solid #FFFFFF';
+            e.currentTarget.style.outlineOffset = '2px';
+          }}
+          onBlur={(e) => {
+            e.currentTarget.style.outline = 'none';
+          }}
+        >
+          <span>Skip intro</span>
+          <span aria-hidden="true">→</span>
+        </button>
+      )}
 
       <div
         ref={controlsRef}

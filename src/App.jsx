@@ -18,6 +18,7 @@ import { BookingProvider } from './lib/bookingContext';
 import Home from './pages/Home';
 import CaseStudiesPage from './pages/CaseStudiesPage';
 import ServicesPage from './pages/ServicesPage';
+import SystemPage from './pages/SystemPage';
 import AboutPage from './pages/AboutPage';
 import BookPage from './pages/BookPage';
 import PrivacyPage from './pages/PrivacyPage';
@@ -233,7 +234,7 @@ function AppContent() {
         return <TermsPage />;
       case '/services':
       case '/system':
-        return <ServicesPage />;
+        return <SystemPage />;
       case '/about':
       case '/founders':
         return <AboutPage />;
