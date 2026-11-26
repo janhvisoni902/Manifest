@@ -19,6 +19,7 @@ import Home from './pages/Home';
 import CaseStudiesPage from './pages/CaseStudiesPage';
 import ServicesPage from './pages/ServicesPage';
 import SystemPage from './pages/SystemPage';
+import ClientsPage from './pages/ClientsPage';
 import AboutPage from './pages/AboutPage';
 import BookPage from './pages/BookPage';
 import PrivacyPage from './pages/PrivacyPage';
@@ -235,6 +236,8 @@ function AppContent() {
       case '/services':
       case '/system':
         return <SystemPage />;
+      case '/clients':
+        return <ClientsPage />;
       case '/about':
       case '/founders':
         return <AboutPage />;

@@ -56,6 +56,7 @@ export default function Navbar({ onScheduleCall }) {
 
   const navLinks = [
     { label: 'Services', target: '/services' },
+    { label: 'Clients', target: '/clients' },
     ...(SHOW_CASE_STUDIES ? [{ label: 'Case Studies', target: '/case-studies' }] : []),
     { label: 'About', target: '/about' }
   ];
