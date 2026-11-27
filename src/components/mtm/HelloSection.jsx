@@ -113,8 +113,8 @@ export default function HelloSection() {
         width: '100%',
         height: '100vh',
         minHeight: '100svh',
-        backgroundColor: '#E2E2E2',
-        color: '#181818',
+        backgroundColor: '#0A0B10',
+        color: '#FFFFFF',
         display: 'flex',
         flexDirection: 'column',
         justifyContent: 'center',
@@ -146,7 +146,7 @@ export default function HelloSection() {
             fontWeight: 900,
             letterSpacing: '-0.025em',
             lineHeight: 1.08,
-            color: '#181818',
+            color: '#FFFFFF',
             textTransform: 'uppercase',
             margin: '0 auto clamp(1.4rem, 2.5vh, 2rem) auto',
             maxWidth: '860px',
@@ -162,7 +162,8 @@ export default function HelloSection() {
                 style={{
                   display: 'inline-block',
                   opacity: 0.2,
-                  willChange: 'opacity'
+                  willChange: 'opacity',
+                  color: item.text === 'HELLO,' ? 'var(--color-accent-burgundy, #7A2331)' : '#FFFFFF'
                 }}
               >
                 {item.text}
@@ -180,11 +181,11 @@ export default function HelloSection() {
         <p
           aria-label={statementText}
           style={{
-            fontSize: 'clamp(1.5rem, 1.35vw, 1.2rem)',
+            fontSize: 'clamp(0.95rem, 1.35vw, 1.2rem)',
             fontWeight: 500,
             letterSpacing: '-0.015em',
             lineHeight: 1.6,
-            color: 'rgba(24, 24, 24, 0.82)',
+            color: 'rgba(255, 255, 255, 0.78)',
             maxWidth: '720px',
             margin: '0 auto',
             textAlign: 'center',
