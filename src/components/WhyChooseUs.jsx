@@ -53,8 +53,8 @@ export default function WhyChooseUs() {
         position: 'relative',
         zIndex: 10,
         width: '100%',
-        backgroundColor: '#0F1017',
-        color: '#FFFFFF',
+        backgroundColor: 'var(--color-bg)',
+        color: '#181818',
         padding: '140px 2.5rem 120px',
         boxSizing: 'border-box'
       }}
@@ -69,7 +69,7 @@ export default function WhyChooseUs() {
               fontWeight: 900,
               letterSpacing: '-0.04em',
               lineHeight: 0.92,
-              color: '#FFFFFF',
+              color: '#181818',
               textTransform: 'uppercase',
               margin: '0 0 1.5rem 0',
               maxWidth: '900px'
@@ -82,7 +82,7 @@ export default function WhyChooseUs() {
             style={{
               fontSize: 'clamp(1.1rem, 2vw, 1.6rem)',
               fontWeight: 400,
-              color: 'rgba(255, 255, 255, 0.7)',
+              color: 'rgba(24, 24, 24, 0.7)',
               margin: 0
             }}
           >
@@ -101,7 +101,7 @@ export default function WhyChooseUs() {
               fontWeight: 900,
               letterSpacing: '-0.04em',
               lineHeight: 0.95,
-              color: '#FFFFFF',
+              color: '#181818',
               textTransform: 'uppercase',
               margin: '0 0 2rem 0'
             }}
@@ -136,7 +136,7 @@ export default function WhyChooseUs() {
             margin-top: -100svh !important;
             position: relative !important;
             z-index: 10 !important;
-            box-shadow: 0 -30px 60px rgba(0, 0, 0, 0.45);
+            box-shadow: 0 -30px 60px rgba(0, 0, 0, 0.25);
           }
         }
       `}</style>

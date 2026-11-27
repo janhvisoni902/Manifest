@@ -359,13 +359,11 @@ function VideoCard({ video, index, onOpenModal, hoveredIndex, setHoveredIndex })
 function VideosRow() {
   const [modalVideo, setModalVideo] = useState(null);
   const [hoveredIndex, setHoveredIndex] = useState(-1);
-  const pausedRef = useRef(false);
-  pausedRef.current = hoveredIndex >= 0 || Boolean(modalVideo);
 
   return (
     <>
-      <Strip label="Client videos" loop={false} pausedRef={pausedRef} className="cmr-strip--video">
-        <ul className="cmr-set cmr-set--videos">
+      <div className="cmr-videos-wrap" role="region" aria-label="Client videos">
+        <ul className="cmr-videos-grid">
           {videos.map((v, i) => (
             <VideoCard
               key={v.id || i}
@@ -377,7 +375,7 @@ function VideosRow() {
             />
           ))}
         </ul>
-      </Strip>
+      </div>
 
       {/* Testimonial Modal: Opens bigger with sound & full controls */}
       <TestimonialModal
@@ -574,7 +572,7 @@ export default function ClientMediaRows() {
     <div ref={rootRef} className="cmr-root">
       <div className="cmr-row">
         <div className="cmr-label"><span className="cmr-num">01</span><span>Videos</span></div>
-        <div className="cmr-bleed"><VideosRow /></div>
+        <VideosRow />
       </div>
 
       <div className="cmr-row">
