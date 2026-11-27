@@ -297,7 +297,8 @@ export default function WhatWeDo() {
               margin: '0 0 2rem 0'
             }}
           >
-            WE TURN AD SPEND INTO REVENUE SYSTEMS.
+            We turn clicks into customers.
+
           </h2>
           <p
             style={{
@@ -309,7 +310,8 @@ export default function WhatWeDo() {
               margin: 0
             }}
           >
-            A continuous architecture engineered to align brand authority, media acquisition, and unit economics into scalable enterprise growth.
+            We run your ads, funnels, email automations, AI automations, social media, and personal brand under one roof, so every channel feeds the next sale.
+
           </p>
           <div style={{ marginTop: 'clamp(1.5rem, 4svh, 2.5rem)' }}>
             <Link

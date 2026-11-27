@@ -142,7 +142,7 @@ export default function HelloSection() {
           aria-label="HELLO, WE ARE MANIFEST TECH MEDIA."
           style={{
             fontFamily: 'var(--font-display, "Fraunces", serif)',
-            fontSize: 'clamp(2.4rem, 5vw, 4.2rem)',
+            fontSize: 'clamp(3.6rem, 5vw, 4.2rem)',
             fontWeight: 900,
             letterSpacing: '-0.025em',
             lineHeight: 1.08,
@@ -181,7 +181,7 @@ export default function HelloSection() {
         <p
           aria-label={statementText}
           style={{
-            fontSize: 'clamp(0.95rem, 1.35vw, 1.2rem)',
+            fontSize: 'clamp(1.5rem, 1.35vw, 1.2rem)',
             fontWeight: 500,
             letterSpacing: '-0.015em',
             lineHeight: 1.6,
