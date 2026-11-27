@@ -11,7 +11,7 @@ export default function HelloSection() {
   const containerRef = useRef(null);
 
   const headlineWordsGroup = [
-    { text: 'HELLO,', breakAfter: true },
+    { text: 'HELLO,', breakAfter: false },
     { text: 'WE', breakAfter: false },
     { text: 'ARE', breakAfter: true },
     { text: 'MANIFEST', breakAfter: false },
@@ -128,9 +128,13 @@ export default function HelloSection() {
         ref={containerRef}
         className="hello-container"
         style={{
-          maxWidth: '1240px',
+          maxWidth: '960px',
           margin: '0 auto',
-          width: '100%'
+          width: '100%',
+          display: 'flex',
+          flexDirection: 'column',
+          alignItems: 'center',
+          textAlign: 'center'
         }}
       >
         {/* Editorial Headline */}
@@ -138,14 +142,16 @@ export default function HelloSection() {
           aria-label="HELLO, WE ARE MANIFEST TECH MEDIA."
           style={{
             fontFamily: 'var(--font-intro)',
-            fontSize: 'clamp(2.8rem, 6.5vw, 6rem)',
+            fontSize: 'clamp(1.85rem, 3.8vw, 3.2rem)',
             fontWeight: 900,
-            letterSpacing: '-0.04em',
-            lineHeight: 0.92,
+            letterSpacing: '-0.03em',
+            lineHeight: 1.1,
             color: '#181818',
             textTransform: 'uppercase',
-            margin: '0 0 2.5rem 0',
-            maxWidth: '1000px'
+            margin: '0 auto clamp(1.4rem, 2.5vh, 2rem) auto',
+            maxWidth: '820px',
+            textAlign: 'center',
+            textWrap: 'balance'
           }}
         >
           {headlineWordsGroup.map((item, idx) => (
@@ -162,7 +168,7 @@ export default function HelloSection() {
                 {item.text}
               </span>
               {item.breakAfter ? (
-                <br aria-hidden="true" />
+                <br className="hello-headline-br" aria-hidden="true" />
               ) : (
                 idx < headlineWordsGroup.length - 1 && ' '
               )}
@@ -174,13 +180,15 @@ export default function HelloSection() {
         <p
           aria-label={statementText}
           style={{
-            fontSize: 'clamp(1.1rem, 2vw, 1.8rem)',
-            fontWeight: 700,
-            letterSpacing: '-0.02em',
-            lineHeight: 1.35,
-            color: '#181818',
-            maxWidth: '860px',
-            margin: 0
+            fontSize: 'clamp(0.95rem, 1.35vw, 1.2rem)',
+            fontWeight: 500,
+            letterSpacing: '-0.015em',
+            lineHeight: 1.6,
+            color: 'rgba(24, 24, 24, 0.82)',
+            maxWidth: '720px',
+            margin: '0 auto',
+            textAlign: 'center',
+            textWrap: 'pretty'
           }}
         >
           {statementWords.map((word, idx) => (
@@ -207,6 +215,11 @@ export default function HelloSection() {
           opacity: 0.2;
           will-change: opacity;
           transition: none;
+        }
+        @media (max-width: 540px) {
+          .hello-headline-br {
+            display: none;
+          }
         }
       `}</style>
     </section>
