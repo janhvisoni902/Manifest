@@ -8,6 +8,37 @@ export default function Navbar({ onScheduleCall }) {
   const { pathname } = useRouter();
   const { isIntroPlaying } = useIntro();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [visible, setVisible] = useState(true);
+
+  // Hide on scroll down, show on scroll up
+  useEffect(() => {
+    let lastScrollY = typeof window !== 'undefined' ? window.scrollY : 0;
+    let ticking = false;
+
+    const handleScroll = () => {
+      if (!ticking) {
+        window.requestAnimationFrame(() => {
+          const currentScrollY = window.scrollY;
+          if (currentScrollY < 60) {
+            setVisible(true);
+          } else {
+            const diff = currentScrollY - lastScrollY;
+            if (diff > 8) {
+              setVisible(false);
+            } else if (diff < -8) {
+              setVisible(true);
+            }
+          }
+          lastScrollY = currentScrollY;
+          ticking = false;
+        });
+        ticking = true;
+      }
+    };
+
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, []);
 
   // Close menu on route change
   useEffect(() => {
@@ -82,7 +113,9 @@ export default function Navbar({ onScheduleCall }) {
           justifyContent: 'space-between',
           alignItems: 'center',
           pointerEvents: 'none',
-          boxSizing: 'border-box'
+          boxSizing: 'border-box',
+          transform: (mobileMenuOpen || visible) ? 'translateY(0)' : 'translateY(calc(-100% - 40px))',
+          transition: 'transform 0.35s cubic-bezier(0.16, 1, 0.3, 1)'
         }}
       >
         {/* Brand Logo Far Left */}
