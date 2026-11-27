@@ -53,8 +53,8 @@ export default function WhyChooseUs() {
         position: 'relative',
         zIndex: 2,
         width: '100%',
-        backgroundColor: 'var(--color-bg)',
-        color: '#181818',
+        backgroundColor: '#0F1017',
+        color: '#FFFFFF',
         padding: '140px 2.5rem 120px',
         boxSizing: 'border-box'
       }}
@@ -69,7 +69,7 @@ export default function WhyChooseUs() {
               fontWeight: 900,
               letterSpacing: '-0.04em',
               lineHeight: 0.92,
-              color: '#181818',
+              color: '#FFFFFF',
               textTransform: 'uppercase',
               margin: '0 0 1.5rem 0',
               maxWidth: '900px'
@@ -82,7 +82,7 @@ export default function WhyChooseUs() {
             style={{
               fontSize: 'clamp(1.1rem, 2vw, 1.6rem)',
               fontWeight: 400,
-              color: 'rgba(24, 24, 24, 0.7)',
+              color: 'rgba(255, 255, 255, 0.7)',
               margin: 0
             }}
           >
@@ -101,7 +101,7 @@ export default function WhyChooseUs() {
               fontWeight: 900,
               letterSpacing: '-0.04em',
               lineHeight: 0.95,
-              color: '#181818',
+              color: '#FFFFFF',
               textTransform: 'uppercase',
               margin: '0 0 2rem 0'
             }}
@@ -125,7 +125,7 @@ export default function WhyChooseUs() {
               textDecoration: 'none'
             }}
           >
-            Book a Strategy Call ↗
+            Book a Strategy Call
           </Link>
         </div>
       </div>

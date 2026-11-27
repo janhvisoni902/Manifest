@@ -105,3 +105,15 @@
   .cmr-item--dash { height: auto; width: 78vw; aspect-ratio: 16 / 10; }
   .cmr-item--msg:has(img), .cmr-item--dash:has(img) { width: auto; height: clamp(14rem, 60vw, 24rem); aspect-ratio: auto; }
 }
+
+/* Dark section styling */
+#why-choose-us .cmr-label { color: #FFFFFF; }
+#why-choose-us .cmr-num { color: rgba(255, 255, 255, 0.45); }
+#why-choose-us .cmr-video-label { color: rgba(255, 255, 255, 0.72); }
+#why-choose-us .cmr-tablist { border-bottom: 1px solid rgba(255, 255, 255, 0.15); }
+#why-choose-us .cmr-tab { color: rgba(255, 255, 255, 0.6); }
+#why-choose-us .cmr-tab:hover, #why-choose-us .cmr-tab[aria-selected='true'] { color: #FFFFFF; }
+#why-choose-us .cmr-tab[aria-selected='true']::after { background: #FFFFFF; }
+#why-choose-us .cmr-result { color: rgba(255, 255, 255, 0.75); }
+#why-choose-us .cmr-block, #why-choose-us .cmr-video-frame { background: rgba(255, 255, 255, 0.05); }
+#why-choose-us .cmr-play { background: #FFFFFF; color: #0F1017; }
