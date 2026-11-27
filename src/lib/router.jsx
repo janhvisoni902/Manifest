@@ -1,5 +1,6 @@
 import React, { createContext, useContext, useState, useEffect } from 'react';
 import { anchorDuration } from './scrollPace';
+import { openCalendly } from './calendly';
 
 const RouterContext = createContext(null);
 const BASE = import.meta.env.BASE_URL || '/';
@@ -88,6 +89,11 @@ export function RouterProvider({ children }) {
   }, []);
 
   const navigate = (href) => {
+    if (href === '/book' || href === 'book' || href.startsWith('/book?') || href.startsWith('book?')) {
+      openCalendly();
+      return;
+    }
+
     const hashIndex = href.indexOf('#');
     const hasHash = hashIndex !== -1;
     const pathPart = hasHash ? href.slice(0, hashIndex) : href;
@@ -151,10 +157,15 @@ export function useRouter() {
   return context;
 }
 
-export function Link({ href, children, activeClassName, className = '', style = {}, ...props }) {
+export function Link({ href, children, activeClassName, className = '', style = {}, onClick, ...props }) {
   const { pathname, navigate } = useRouter();
   
   const handleClick = (e) => {
+    if (onClick) {
+      onClick(e);
+      if (e.defaultPrevented) return;
+    }
+
     // Support modifier click formats
     if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) {
       return;
@@ -162,6 +173,12 @@ export function Link({ href, children, activeClassName, className = '', style = 
     
     // External links
     if (href.startsWith('http') || href.startsWith('mailto:') || href.startsWith('tel:')) {
+      return;
+    }
+
+    if (href === '/book' || href === 'book' || href.startsWith('/book?') || href.startsWith('book?')) {
+      e.preventDefault();
+      openCalendly();
       return;
     }
 

@@ -1,12 +1,14 @@
 import React, { createContext, useContext, useState, useEffect } from 'react';
-import StrategyModal from '../components/mtm/StrategyModal';
+import { openCalendly } from './calendly';
 
 const BookingContext = createContext(null);
 
 export function BookingProvider({ children }) {
   const [isBookingOpen, setIsBookingOpen] = useState(false);
 
-  const openBooking = () => setIsBookingOpen(true);
+  const openBooking = () => {
+    openCalendly();
+  };
   const closeBooking = () => setIsBookingOpen(false);
 
   useEffect(() => {
@@ -23,7 +25,6 @@ export function BookingProvider({ children }) {
   return (
     <BookingContext.Provider value={{ isBookingOpen, openBooking, closeBooking }}>
       {children}
-      <StrategyModal isOpen={isBookingOpen} onClose={closeBooking} />
     </BookingContext.Provider>
   );
 }

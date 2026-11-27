@@ -11,7 +11,7 @@ import FoundersSection from '../components/FoundersSection';
 import FAQSection from '../components/FAQSection';
 import Footer from '../components/Footer';
 import WelcomeModal from '../components/WelcomeModal';
-import StrategyModal from '../components/mtm/StrategyModal';
+import { openCalendly } from '../lib/calendly';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -43,7 +43,6 @@ export default function Home({ sequenceState, onSkipAll }) {
     })();
     return heroAlreadyPlayed || isReduced || isReloadOrReturn ? 'done' : 'video';
   });
-  const [isStrategyModalOpen, setIsStrategyModalOpen] = useState(false);
 
   const layerRef = useRef(null);
 
@@ -197,13 +196,7 @@ export default function Home({ sequenceState, onSkipAll }) {
       {/* Welcome / Sign-up Popup Modal (Triggers 2.5s after rise sequence settles) */}
       <WelcomeModal
         isSequenceFinished={phase === 'done'}
-        onScheduleCall={() => setIsStrategyModalOpen(true)}
-      />
-
-      {/* Strategy Call Booking Modal */}
-      <StrategyModal
-        isOpen={isStrategyModalOpen}
-        onClose={() => setIsStrategyModalOpen(false)}
+        onScheduleCall={openCalendly}
       />
     </div>
   );

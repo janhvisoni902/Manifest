@@ -1,12 +1,10 @@
 import React, { useState, useEffect } from 'react';
-
-
-
+import { CALENDLY_URL as DEFAULT_CALENDLY_URL } from '../lib/calendly';
 
 // Environment variables (Vite)
 const HUBSPOT_PORTAL_ID = import.meta.env.VITE_HUBSPOT_PORTAL_ID;
 const HUBSPOT_FORM_ID = import.meta.env.VITE_HUBSPOT_FORM_ID;
-const CALENDLY_URL = import.meta.env.VITE_CALENDLY_URL;
+const CALENDLY_URL = import.meta.env.VITE_CALENDLY_URL || DEFAULT_CALENDLY_URL;
 
 // Helper to get stored UTM data from sessionStorage
 const getUtmData = () => {
