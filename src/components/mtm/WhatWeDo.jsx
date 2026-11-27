@@ -69,7 +69,13 @@ export default function WhatWeDo() {
         panels.forEach((panel, i) => {
           if (i > 0) {
             moveStarts.push(t);
-            tl.to(trackEl, { x: () => -panel.offsetLeft, duration: 1, ease: MOVE_EASE }, t);
+            // Slide horizontally on top of previous panel instead of beside it
+            tl.fromTo(
+              panel,
+              { xPercent: 100 },
+              { xPercent: 0, duration: 1, ease: MOVE_EASE },
+              t
+            );
             t += 1;
           }
           const hold = holdFor(panel);
@@ -203,13 +209,10 @@ export default function WhatWeDo() {
         ref={trackRef}
         className="horizontal-scroll-track"
         style={{
-          display: 'flex',
-          flexDirection: 'row',
-          flexWrap: 'nowrap',
+          position: 'relative',
+          width: '100vw',
           height: '100svh',
-          alignItems: 'center',
-          willChange: 'transform',
-          width: 'max-content',
+          overflow: 'hidden',
           margin: 0
         }}
       >
@@ -217,10 +220,11 @@ export default function WhatWeDo() {
         <div
           className="system-scene-panel what-we-do-hero-panel"
           style={{
-            flex: '0 0 100vw',
+            position: 'absolute',
+            inset: 0,
             width: '100vw',
             height: '100svh',
-            position: 'relative',
+            zIndex: 1,
             overflow: 'hidden',
             backgroundColor: 'var(--color-bg)',
             display: 'flex',
@@ -247,9 +251,13 @@ export default function WhatWeDo() {
         <div
           className="system-scene-panel system-intro-panel"
           style={{
-            flex: '0 0 100vw',
+            position: 'absolute',
+            inset: 0,
             width: '100vw',
             height: '100svh',
+            zIndex: 2,
+            backgroundColor: 'var(--color-bg)',
+            boxShadow: '-30px 0 60px rgba(0, 0, 0, 0.22)',
             display: 'flex',
             flexDirection: 'column',
             justifyContent: 'center',
@@ -328,10 +336,10 @@ export default function WhatWeDo() {
       <style>{`
         @media (max-width: 767px), (prefers-reduced-motion: reduce) {
           #system, #what-we-do-section { height: auto !important; min-height: auto !important; overflow: visible !important; }
-          .horizontal-scroll-track { flex-direction: column !important; width: 100% !important; height: auto !important; min-height: auto !important; transform: none !important; overflow: visible !important; }
-          .system-scene-panel { width: 100% !important; height: auto !important; min-height: auto !important; overflow: visible !important; box-sizing: border-box !important; }
+          .horizontal-scroll-track { position: relative !important; flex-direction: column !important; width: 100% !important; height: auto !important; min-height: auto !important; transform: none !important; overflow: visible !important; }
+          .system-scene-panel { position: relative !important; transform: none !important; width: 100% !important; height: auto !important; min-height: auto !important; overflow: visible !important; box-sizing: border-box !important; }
           .what-we-do-hero-panel { display: none !important; }
-          .system-intro-panel { min-height: auto !important; padding: 4rem 1.5rem 3rem !important; }
+          .system-intro-panel { position: relative !important; transform: none !important; min-height: auto !important; padding: 4rem 1.5rem 3rem !important; box-shadow: none !important; }
           .system-intro-panel h2 { font-size: clamp(2.2rem, 9vw, 3.4rem) !important; line-height: 1.02 !important; margin-bottom: 1.5rem !important; }
           .system-intro-panel p { font-size: 16px !important; line-height: 1.55 !important; }
         }
