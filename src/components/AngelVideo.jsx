@@ -1,17 +1,10 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useEffect, useRef } from 'react';
 import { assetUrl } from '../lib/router';
 
-const MUTED_KEY = 'video:muted';
 const PAUSED_KEY = 'video:paused';
 
 const readSession = (key) => {
   try { return sessionStorage.getItem(key); } catch { return null; }
-};
-const writeSession = (key, value) => {
-  try {
-    if (value === null) sessionStorage.removeItem(key);
-    else sessionStorage.setItem(key, value);
-  } catch { /* storage unavailable */ }
 };
 
 /**
@@ -25,26 +18,7 @@ const writeSession = (key, value) => {
 export default function AngelVideo({ play, onEnded, onSkip, maxDurationMs = 15000 }) {
   const videoRef = useRef(null);
   const stageRef = useRef(null);
-  const controlsRef = useRef(null);
   const endedRef = useRef(false);
-
-  const [isMuted, setIsMuted] = useState(false);
-  const [showHint, setShowHint] = useState(false);
-  const [isCoarse] = useState(
-    () => typeof window !== 'undefined' && window.matchMedia('(pointer: coarse)').matches
-  );
-
-  // Keep the button state in sync with the real element state (browser may force a mute).
-  useEffect(() => {
-    const video = videoRef.current;
-    if (!video) return;
-    const sync = () => {
-      setIsMuted(video.muted);
-      if (!video.muted) setShowHint(false);
-    };
-    video.addEventListener('volumechange', sync);
-    return () => video.removeEventListener('volumechange', sync);
-  }, []);
 
   useEffect(() => {
     if (!play) return;
@@ -72,13 +46,9 @@ export default function AngelVideo({ play, onEnded, onSkip, maxDurationMs = 1500
 
     const armFirstInteractionUnmute = () => {
       const events = ['pointerup', 'touchend', 'click', 'keydown'];
-      const handler = (e) => {
-        // Ignore interactions with the video's own controls (mute button).
-        if (controlsRef.current && e.target instanceof Node && controlsRef.current.contains(e.target)) return;
+      const handler = () => {
         removeUnmuteListeners();
-        if (readSession(MUTED_KEY) === '1') return;
-        video.muted = false; // never call play() here
-        setShowHint(false);
+        video.muted = false;
       };
       events.forEach((ev) => document.addEventListener(ev, handler, { capture: true }));
       removeUnmuteListeners = () => {
@@ -90,18 +60,23 @@ export default function AngelVideo({ play, onEnded, onSkip, maxDurationMs = 1500
     const startVideo = async () => {
       const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
       if (reducedMotion || isUserPaused()) return showPlayState();
-      const wantsSound = readSession(MUTED_KEY) !== '1';
-      video.muted = !wantsSound;
+      // Default sound turned ON
+      video.muted = false;
       try {
         await video.play();
       } catch {
         if (disposed) return;
-        if (!wantsSound) return showPlayState();
+        // If the browser restricts unmuted autoplay before user interaction,
+        // start playback muted and automatically unmute on the first user interaction.
         video.muted = true;
-        try { await video.play(); } catch { if (!disposed) showPlayState(); return; }
+        try {
+          await video.play();
+        } catch {
+          if (!disposed) showPlayState();
+          return;
+        }
         if (disposed) return;
         armFirstInteractionUnmute();
-        setShowHint(true);
       }
     };
 
@@ -153,15 +128,6 @@ export default function AngelVideo({ play, onEnded, onSkip, maxDurationMs = 1500
     };
   }, [play, onEnded, maxDurationMs]);
 
-  const toggleMute = () => {
-    const video = videoRef.current;
-    if (!video) return;
-    const next = !video.muted;
-    video.muted = next;
-    writeSession(MUTED_KEY, next ? '1' : null);
-    if (!next) setShowHint(false);
-  };
-
   const handleSkipClick = () => {
     const video = videoRef.current;
     if (video) {
@@ -206,7 +172,7 @@ export default function AngelVideo({ play, onEnded, onSkip, maxDurationMs = 1500
         }}
       />
 
-{play && (
+      {play && (
         <button
           type="button"
           onClick={handleSkipClick}
@@ -254,81 +220,12 @@ export default function AngelVideo({ play, onEnded, onSkip, maxDurationMs = 1500
         </button>
       )}
 
-      <div
-        ref={controlsRef}
-        style={{
-          position: 'absolute',
-          left: '1.25rem',
-          bottom: 'calc(1.25rem + env(safe-area-inset-bottom))',
-          zIndex: 5,
-          display: 'flex',
-          alignItems: 'center',
-          gap: '12px'
-        }}
-      >
-        <button
-          type="button"
-          className="angel-video-btn"
-          onClick={toggleMute}
-          aria-label={isMuted ? 'Unmute video' : 'Mute video'}
-          aria-pressed={isMuted}
-        >
-          {isMuted ? (
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-              <path d="M3 9v6h4l5 5V4L7 9H3zm13.59 3L19 9.59 17.59 8.17 15.17 10.6 12.76 8.17 11.34 9.59 13.76 12l-2.42 2.41 1.42 1.42 2.41-2.42 2.42 2.42L19 14.41 16.59 12z" />
-            </svg>
-          ) : (
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-              <path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3A4.5 4.5 0 0 0 14 7.97v8.05A4.47 4.47 0 0 0 16.5 12zM14 3.23v2.06a7 7 0 0 1 0 13.42v2.06a9 9 0 0 0 0-17.54z" />
-            </svg>
-          )}
-        </button>
-
-        {showHint && (
-          <span
-            role="status"
-            style={{
-              pointerEvents: 'none',
-              fontFamily: 'var(--font-mono, monospace)',
-              fontSize: '0.75rem',
-              letterSpacing: '0.12em',
-              textTransform: 'uppercase',
-              color: '#FFFFFF',
-              backgroundColor: 'rgba(0, 0, 0, 0.55)',
-              padding: '0.45rem 0.8rem',
-              borderRadius: '9999px'
-            }}
-          >
-            {isCoarse ? 'Tap for sound' : 'Click for sound'}
-          </span>
-        )}
-      </div>
-
       <style>{`
         video:fullscreen,
         video:-webkit-full-screen {
           object-fit: contain !important;
           width: 100% !important;
           height: 100% !important;
-        }
-        .angel-video-btn {
-          width: 44px;
-          height: 44px;
-          min-width: 44px;
-          min-height: 44px;
-          border-radius: 50%;
-          border: none;
-          background-color: rgba(0, 0, 0, 0.55);
-          color: #FFFFFF;
-          display: flex;
-          align-items: center;
-          justify-content: center;
-          cursor: pointer;
-          padding: 0;
-        }
-        .angel-video-btn:focus-visible {
-          outline: 2px solid #FFFFFF;
-          outline-offset: 3px;
         }
       `}</style>
     </div>
