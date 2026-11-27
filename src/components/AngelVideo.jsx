@@ -213,8 +213,8 @@ export default function AngelVideo({ play, onEnded, onSkip, maxDurationMs = 1500
           aria-label="Skip intro"
           style={{
             position: 'absolute',
-            top: '32px',
-            right: '32px',
+            bottom: 'calc(1.25rem + env(safe-area-inset-bottom))',
+            right: '1.5rem',
             zIndex: 10,
             background: 'rgba(0, 0, 0, 0.55)',
             border: '1px solid rgba(255, 255, 255, 0.25)',
