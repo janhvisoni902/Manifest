@@ -11,11 +11,11 @@
 /* ---------- Hero ---------- */
 .sys-hero {
   min-height: 100svh;
-  padding: clamp(7rem, 16vh, 11rem) var(--sys-pad) clamp(2.5rem, 6vh, 4rem);
+  padding: clamp(6rem, 10vh, 8rem) var(--sys-pad) clamp(4rem, 8vh, 6rem);
   display: flex;
   flex-direction: column;
-  justify-content: flex-end;
-  gap: clamp(2rem, 6vh, 4rem);
+  justify-content: center;
+  gap: clamp(2rem, 5vh, 3.5rem);
   border-bottom: 1px solid var(--sys-rule);
   background-color: var(--color-bg);
 }

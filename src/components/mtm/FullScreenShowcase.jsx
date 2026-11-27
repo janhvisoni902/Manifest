@@ -26,7 +26,7 @@ export default function FullScreenShowcase() {
           width: '100%',
           height: '100%',
           objectFit: 'cover',
-          objectPosition: 'center',
+          objectPosition: 'center 75%',
           filter: 'grayscale(100%) contrast(105%)',
           display: 'block'
         }}
