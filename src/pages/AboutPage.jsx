@@ -5,7 +5,6 @@ import Footer from '../components/Footer';
 export default function AboutPage({ onScheduleCall }) {
   useEffect(() => {
     document.title = 'About | manifestTechmedia';
-    window.scrollTo(0, 0);
   }, []);
 
   const founders = [
@@ -268,6 +267,7 @@ export default function AboutPage({ onScheduleCall }) {
           <div style={{ textAlign: 'center' }}>
             <Link
               href="/book"
+              className="btn-book"
               onClick={(e) => {
                 if (onScheduleCall) {
                   e.preventDefault();

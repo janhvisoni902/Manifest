@@ -166,12 +166,15 @@ export default function TestimonialModal({ isOpen, onClose, testimonial }) {
         src={videoUrl}
         poster={posterUrl}
         controls
+        autoPlay
         playsInline
         preload="auto"
         style={{
-          width: '100%',
-          height: '100%',
-          objectFit: 'cover',
+          maxWidth: '100%',
+          maxHeight: '75vh',
+          width: 'auto',
+          height: 'auto',
+          objectFit: 'contain',
           display: 'block',
           backgroundColor: '#000000'
         }}
@@ -289,8 +292,13 @@ export default function TestimonialModal({ isOpen, onClose, testimonial }) {
           style={{
             position: 'relative',
             width: '100%',
-            aspectRatio: '16 / 9',
-            backgroundColor: '#000000'
+            maxHeight: '75vh',
+            minHeight: '260px',
+            backgroundColor: '#000000',
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'center',
+            overflow: 'hidden'
           }}
         >
           {renderVideoPlayer()}

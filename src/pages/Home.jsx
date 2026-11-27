@@ -31,14 +31,16 @@ const prefersReducedMotion = () =>
 export default function Home({ sequenceState, onSkipAll }) {
   const [phase, setPhase] = useState(() => {
     const isReduced = prefersReducedMotion();
-    const hasSeen = (() => {
+    const isReloadOrReturn = (() => {
       try {
-        return sessionStorage.getItem('intro:seen') === '1';
+        const visited = sessionStorage.getItem('manifest:visited') === '1';
+        const hasScroll = sessionStorage.getItem('manifest_scroll_/') !== null;
+        return visited || hasScroll;
       } catch {
         return false;
       }
     })();
-    return heroAlreadyPlayed || isReduced || hasSeen ? 'done' : 'video';
+    return heroAlreadyPlayed || isReduced || isReloadOrReturn ? 'done' : 'video';
   });
   const [isStrategyModalOpen, setIsStrategyModalOpen] = useState(false);
 
@@ -110,15 +112,9 @@ export default function Home({ sequenceState, onSkipAll }) {
   useEffect(() => {
     if (phase !== 'done') return;
     heroAlreadyPlayed = true;
-    if (!window.location.hash) {
-      window.scrollTo(0, 0);
-    }
     unlockScroll();
     const t = setTimeout(() => {
       if (window.lenis) {
-        if (!window.location.hash) {
-          window.lenis.scrollTo(0, { immediate: true });
-        }
         window.lenis.resize();
       }
       ScrollTrigger.refresh();
@@ -138,7 +134,7 @@ export default function Home({ sequenceState, onSkipAll }) {
       }
       const pinnedTriggers = ScrollTrigger.getAll().filter((tr) => tr.pin);
       console.log('Pinned ScrollTriggers (Allowlist Validation):', pinnedTriggers);
-    }, 150);
+    }, 100);
     return () => clearTimeout(t);
   }, [phase, unlockScroll]);
 

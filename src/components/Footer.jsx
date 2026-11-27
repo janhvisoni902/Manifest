@@ -231,7 +231,7 @@ export default function Footer() {
             </p>
             <Link
               href="/book"
-              className="nav-cta-btn"
+              className="nav-cta-btn btn-book btn-book--on-dark"
               style={{
                 fontFamily: 'var(--font-mono, monospace)',
                 fontSize: '0.8rem',

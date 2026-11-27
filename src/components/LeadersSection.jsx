@@ -6,7 +6,7 @@ import { revealDuration, revealStagger } from '../lib/scrollPace';
 export default function LeadersSection() {
   const leaders = [
     {
-      id: '01',
+      id: '',
       name: 'OSHIM KHER',
       role: 'Ex-Google · Performance Marketing & Growth',
       tag: 'FORBES 30 UNDER 30',
@@ -14,7 +14,7 @@ export default function LeadersSection() {
       imgSrc: assetUrl('/images/why-us/why-us-1.jpg')
     },
     {
-      id: '02',
+      id: '',
       name: 'AISHWARYA SONI',
       role: 'Ex-Ogilvy · Brand Strategy & Creative Direction',
       tag: 'FORBES 30 UNDER 30',

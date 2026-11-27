@@ -1,4 +1,4 @@
-import React, { useEffect, useState, useRef } from 'react';
+import React, { useEffect, useLayoutEffect, useState, useRef } from 'react';
 import Lenis from 'lenis';
 import 'lenis/dist/lenis.css';
 import { gsap, ScrollTrigger } from './lib/gsap';
@@ -17,7 +17,6 @@ import { BookingProvider } from './lib/bookingContext';
 // Pages
 import Home from './pages/Home';
 import CaseStudiesPage from './pages/CaseStudiesPage';
-import ServicesPage from './pages/ServicesPage';
 import SystemPage from './pages/SystemPage';
 import ClientsPage from './pages/ClientsPage';
 import AboutPage from './pages/AboutPage';
@@ -33,18 +32,8 @@ function AppContent() {
     const prefersReducedMotion =
       typeof window !== 'undefined' &&
       window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const initialPath = typeof window !== 'undefined' ? window.location.pathname : '/';
-    const isHome = initialPath === '/' || initialPath === '/Manifest' || initialPath === '/Manifest/';
 
-    const hasSeenIntro = (() => {
-      try {
-        return typeof window !== 'undefined' && window.sessionStorage.getItem('intro:seen') === '1';
-      } catch {
-        return false;
-      }
-    })();
-
-    if (prefersReducedMotion || !isHome || hasSeenIntro) {
+    if (prefersReducedMotion) {
       return 'completed';
     }
     return 'loading';
@@ -53,10 +42,58 @@ function AppContent() {
   const [displayPath, setDisplayPath] = useState(pathname);
   const [transitionState, setTransitionState] = useState('entering'); // 'entering' | 'exiting'
   const lenisRef = useRef(null);
+  const isFirstMountRef = useRef(true);
+
+  // Mark session as visited
+  useEffect(() => {
+    try {
+      sessionStorage.setItem('manifest:visited', '1');
+    } catch {
+      /* ignore */
+    }
+  }, []);
+
+  // Save scroll position for the current path
+  useEffect(() => {
+    const handleScroll = () => {
+      try {
+        const y = window.scrollY || document.documentElement.scrollTop || 0;
+        sessionStorage.setItem(`manifest_scroll_${pathname}`, String(y));
+      } catch {
+        /* ignore */
+      }
+    };
+
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    return () => {
+      window.removeEventListener('scroll', handleScroll);
+    };
+  }, [pathname]);
+
+  // Restore scroll position on initial mount / refresh
+  useLayoutEffect(() => {
+    if (typeof window !== 'undefined' && 'scrollRestoration' in window.history) {
+      window.history.scrollRestoration = 'manual';
+    }
+    try {
+      const saved = sessionStorage.getItem(`manifest_scroll_${pathname}`);
+      if (saved !== null) {
+        const y = parseFloat(saved);
+        if (!isNaN(y) && y > 0) {
+          window.scrollTo(0, y);
+          if (lenisRef.current) {
+            lenisRef.current.scrollTo(y, { immediate: true });
+          }
+        }
+      }
+    } catch {
+      /* ignore */
+    }
+  }, [pathname]);
 
   // Sync body data attribute and class so other components (e.g. Header/Navbar) know if intro is active
   useEffect(() => {
-    const isIntro = sequenceState !== 'completed' && (pathname === '/' || pathname === '/Manifest' || pathname === '/Manifest/');
+    const isIntro = sequenceState !== 'completed';
     if (typeof document !== 'undefined') {
       if (isIntro) {
         document.body.classList.add('intro-playing');
@@ -72,7 +109,7 @@ function AppContent() {
         document.body.removeAttribute('data-intro-playing');
       }
     };
-  }, [sequenceState, pathname]);
+  }, [sequenceState]);
 
   // Failsafe timer: Guarantee sequenceState transitions if frozen after 12s
   useEffect(() => {
@@ -153,25 +190,54 @@ function AppContent() {
     const lenis = lenisRef.current;
 
     if (sequenceState !== 'completed') {
-      document.body.style.overflow = 'hidden';
       if (lenis) lenis.stop();
-      window.scrollTo(0, 0);
     } else {
-      document.body.style.overflow = '';
       if (lenis) {
         lenis.start();
         lenis.resize();
       }
+      try {
+        const saved = sessionStorage.getItem(`manifest_scroll_${pathname}`);
+        if (saved !== null) {
+          const y = parseFloat(saved);
+          if (!isNaN(y) && y > 0) {
+            window.scrollTo(0, y);
+            if (lenis) {
+              lenis.scrollTo(y, { immediate: true });
+            }
+          }
+        }
+      } catch {
+        /* ignore */
+      }
       document.fonts.ready.then(() => {
         requestAnimationFrame(() => {
+          try {
+            const saved = sessionStorage.getItem(`manifest_scroll_${pathname}`);
+            if (saved !== null) {
+              const y = parseFloat(saved);
+              if (!isNaN(y) && y > 0) {
+                window.scrollTo(0, y);
+                if (lenis) {
+                  lenis.scrollTo(y, { immediate: true });
+                }
+              }
+            }
+          } catch {
+            /* ignore */
+          }
           ScrollTrigger.refresh();
         });
       });
     }
-  }, [sequenceState]);
+  }, [sequenceState, pathname]);
 
   // Immediate scroll to top and ScrollTrigger refresh on route change
   useEffect(() => {
+    if (isFirstMountRef.current) {
+      isFirstMountRef.current = false;
+      return;
+    }
     window.scrollTo(0, 0);
     if (lenisRef.current) {
       lenisRef.current.scrollTo(0, { immediate: true });
@@ -256,15 +322,13 @@ function AppContent() {
     }
   };
 
-  const isIntroActive =
-    sequenceState !== 'completed' &&
-    (pathname === '/' || pathname === '/Manifest' || pathname === '/Manifest/');
+  const isIntroActive = sequenceState !== 'completed';
 
   return (
     <IntroContext.Provider value={{ isIntroPlaying: isIntroActive, skipIntro: handleGlobalSkip }}>
       <div className="app-container" style={{ overflowX: 'clip', width: '100%', maxWidth: '100vw' }}>
         {/* Full shimmery intro splash overlay */}
-        {sequenceState === 'loading' && pathname === '/' && (
+        {sequenceState === 'loading' && (
           <Intro
             onFinished={() => setSequenceState('completed')}
             onSkip={handleGlobalSkip}

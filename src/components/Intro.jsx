@@ -9,22 +9,66 @@ export default function Intro({ onComplete, onFinished, onSkip }) {
   const counterRef = useRef(null);
   const perimeterRef = useRef(null);
   const tlRef = useRef(null);
+  const hasFinishedRef = useRef(false);
 
   const handleFinish = onComplete || onFinished || (() => {});
   const handleFinishRef = useRef(handleFinish);
   handleFinishRef.current = handleFinish;
 
+  const triggerFinish = () => {
+    if (hasFinishedRef.current) return;
+    hasFinishedRef.current = true;
+    if (splashRef.current) {
+      splashRef.current.style.display = 'none';
+    }
+    if (handleFinishRef.current) {
+      handleFinishRef.current();
+    }
+  };
 
+  const handleSkip = () => {
+    if (hasFinishedRef.current) return;
+    if (tlRef.current) {
+      tlRef.current.kill();
+    }
+    if (onSkip) {
+      try {
+        onSkip();
+      } catch {
+        /* ignore */
+      }
+    }
+    if (splashRef.current) {
+      gsap.to(splashRef.current, {
+        yPercent: -100,
+        duration: 0.5,
+        ease: 'power3.inOut',
+        onComplete: triggerFinish
+      });
+    } else {
+      triggerFinish();
+    }
+  };
+
+  const handleSkipRef = useRef(handleSkip);
+  handleSkipRef.current = handleSkip;
+
+  useEffect(() => {
+    const handleKeyDown = (e) => {
+      if (e.key === 'Escape') {
+        if (handleSkipRef.current) {
+          handleSkipRef.current();
+        }
+      }
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, []);
 
   useEffect(() => {
     const tl = gsap.timeline({
       onComplete: () => {
-        try {
-          sessionStorage.setItem('intro:seen', '1');
-        } catch {
-          /* ignore storage error */
-        }
-        if (handleFinishRef.current) handleFinishRef.current();
+        triggerFinish();
       }
     });
     tlRef.current = tl;
@@ -67,10 +111,10 @@ export default function Intro({ onComplete, onFinished, onSkip }) {
     // 4. Hold at shimmery intro state
     tl.to({}, { duration: 0.8 });
 
-    // 5. Smooth exit curtain fade into video reveal
+    // 5. Smooth exit curtain slide upward into page reveal
     tl.to(splashRef.current, {
-      opacity: 0,
-      duration: 0.8,
+      yPercent: -100,
+      duration: 0.85,
       ease: 'power3.inOut',
       onComplete: () => {
         if (splashRef.current) {
@@ -110,6 +154,46 @@ export default function Intro({ onComplete, onFinished, onSkip }) {
           SYSTEM ARCHITECTURE
         </span>
       </div>
+
+      {/* Skip intro button */}
+      <button
+        type="button"
+        onClick={handleSkip}
+        aria-label="Skip intro"
+        style={{
+          position: 'absolute',
+          top: '32px',
+          right: '32px',
+          zIndex: 10,
+          background: 'rgba(255, 255, 255, 0.08)',
+          border: '1px solid rgba(255, 255, 255, 0.2)',
+          borderRadius: '9999px',
+          color: 'rgba(255, 255, 255, 0.88)',
+          padding: '0.45rem 1rem',
+          fontFamily: 'var(--font-mono, monospace)',
+          fontSize: '0.75rem',
+          fontWeight: 700,
+          letterSpacing: '0.12em',
+          textTransform: 'uppercase',
+          cursor: 'pointer',
+          display: 'flex',
+          alignItems: 'center',
+          gap: '6px',
+          transition: 'all 0.2s ease',
+          outline: 'none'
+        }}
+        onMouseEnter={(e) => {
+          e.currentTarget.style.backgroundColor = 'rgba(255, 255, 255, 0.16)';
+          e.currentTarget.style.color = '#FFFFFF';
+        }}
+        onMouseLeave={(e) => {
+          e.currentTarget.style.backgroundColor = 'rgba(255, 255, 255, 0.08)';
+          e.currentTarget.style.color = 'rgba(255, 255, 255, 0.88)';
+        }}
+      >
+        <span>Skip intro</span>
+        <span aria-hidden="true">→</span>
+      </button>
 
 
 

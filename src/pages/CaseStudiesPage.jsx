@@ -322,6 +322,7 @@ export default function CaseStudiesPage({ onScheduleCall }) {
             </h3>
             <Link
               href="/book"
+              className="btn-book btn-book--on-dark"
               onClick={(e) => {
                 if (onScheduleCall) {
                   e.preventDefault();

@@ -170,6 +170,7 @@ export default function Navbar({ onScheduleCall }) {
 
           <Link
             href="/book"
+            className="btn-book"
             onClick={(e) => {
               if (onScheduleCall) {
                 e.preventDefault();
@@ -322,6 +323,7 @@ export default function Navbar({ onScheduleCall }) {
             {/* Booking button in mobile menu list */}
             <Link
               href="/book"
+              className="btn-book"
               onClick={(e) => {
                 closeMenu();
                 if (onScheduleCall) {

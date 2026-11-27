@@ -790,3 +790,50 @@ a {
   scrollbar-width: none;
 }
 
+
+/* ==========================================================================
+   BOOK A STRATEGY CALL BUTTON (shared). Resting near-black, maroon slides in
+   from the left on hover / keyboard focus. One place for all buttons.
+   ========================================================================== */
+.btn-book {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  background-color: #111 !important;
+  color: #fff !important;
+  box-shadow: none !important;
+  cursor: pointer;
+}
+.btn-book::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--color-accent-burgundy, #7A2331);
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+.btn-book--on-dark {
+  border: 1px solid rgba(255, 255, 255, 0.35) !important;
+}
+.btn-book:focus-visible::before {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+@media (hover: hover) {
+  .btn-book:hover::before {
+    transform: scaleX(1);
+    transform-origin: left;
+  }
+}
+@media (hover: none) {
+  .btn-book:active::before {
+    transform: scaleX(1);
+    transform-origin: left;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .btn-book::before { transition: none; }
+}

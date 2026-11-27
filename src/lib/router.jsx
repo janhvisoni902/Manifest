@@ -109,6 +109,11 @@ export function RouterProvider({ children }) {
       if (window.lenis) {
         window.lenis.scrollTo(0, { immediate: true });
       }
+      try {
+        sessionStorage.setItem(`manifest_scroll_${targetPath}`, '0');
+      } catch {
+        /* ignore */
+      }
     }
 
     const targetUrl = withBase(href);

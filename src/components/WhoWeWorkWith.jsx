@@ -206,13 +206,12 @@ export default function WhoWeWorkWith() {
 
           <Link
             href="/book"
+            className="btn-book"
             style={{
               display: 'inline-flex',
               alignItems: 'center',
               gap: '10px',
               padding: '0.9rem 2.2rem',
-              backgroundColor: '#181818',
-              color: '#FFFFFF',
               borderRadius: '9999px',
               fontFamily: 'var(--font-mono, monospace)',
               fontSize: '0.8rem',
@@ -229,7 +228,7 @@ export default function WhoWeWorkWith() {
 
         {/* Floating Industry Cards (Desktop Composition) */}
         <div ref={floatingLayerRef} className="desktop-floating-layer">
-          {manifestIndustriesData.map((ind, index) => {
+          {manifestIndustriesData.filter((ind) => ind.id !== 'dtc-brands').map((ind, index) => {
             const isHovered = hoveredId === ind.id;
             const isSelected = selectedIndustryId === ind.id;
             const isAnySelected = selectedIndustryId !== null;

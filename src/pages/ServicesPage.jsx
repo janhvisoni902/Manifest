@@ -5,7 +5,6 @@ import Footer from '../components/Footer';
 export default function ServicesPage({ onScheduleCall }) {
   useEffect(() => {
     document.title = 'Services | manifestTechmedia';
-    window.scrollTo(0, 0);
   }, []);
 
   const pillars = [
@@ -391,6 +390,7 @@ export default function ServicesPage({ onScheduleCall }) {
           <div style={{ textAlign: 'center', paddingTop: '1rem' }}>
             <Link
               href="/book"
+              className="btn-book"
               onClick={(e) => {
                 if (onScheduleCall) {
                   e.preventDefault();

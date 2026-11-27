@@ -20,34 +20,45 @@ import { assetUrl } from '../lib/router';
 export const testimonialsData = [
   {
     id: 'testimonial-1',
-    clientName: 'Client Testimonial',
+    clientName: 'Client Testimonial 1',
     clientRole: 'Verified Client',
     company: 'Manifest Partner',
     quote: 'Manifest Marketing turned our growth engine into a predictable, scalable revenue machine.',
     provider: 'mp4',
-    videoUrl: assetUrl('/videos/manifest-marketing-testimonial.mp4'),
+    videoUrl: assetUrl('/clients/videos/video-1.mp4'),
     posterUrl: assetUrl('/section-images/testimonials.jpg'),
     captionsUrl: ''
   },
   {
     id: 'testimonial-2',
-    clientName: '',
-    clientRole: '',
-    company: '',
-    quote: '',
+    clientName: 'Client Testimonial 2',
+    clientRole: 'Verified Client',
+    company: 'Manifest Partner',
+    quote: 'Scaled paid ad revenue while dramatically lowering our customer acquisition cost.',
     provider: 'mp4',
-    videoUrl: '',
+    videoUrl: assetUrl('/clients/videos/video-2.mp4'),
     posterUrl: '',
     captionsUrl: ''
   },
   {
     id: 'testimonial-3',
-    clientName: '',
-    clientRole: '',
-    company: '',
-    quote: '',
+    clientName: 'Client Testimonial 3',
+    clientRole: 'Verified Client',
+    company: 'Manifest Partner',
+    quote: 'The VSL and funnel architecture completely transformed our customer acquisition economics.',
     provider: 'mp4',
-    videoUrl: '',
+    videoUrl: assetUrl('/clients/videos/video-3.mp4'),
+    posterUrl: '',
+    captionsUrl: ''
+  },
+  {
+    id: 'testimonial-4',
+    clientName: 'Client Testimonial 4',
+    clientRole: 'Verified Client',
+    company: 'Manifest Partner',
+    quote: 'Our booking rates and pipeline quality doubled within weeks of launching.',
+    provider: 'mp4',
+    videoUrl: assetUrl('/clients/videos/video-4.mp4'),
     posterUrl: '',
     captionsUrl: ''
   }

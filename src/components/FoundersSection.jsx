@@ -145,173 +145,90 @@ export default function FoundersSection() {
 
         {/* FOUNDERS GRID */}
         <div
-          className="founders-grid"
-          style={{
-            display: 'grid',
-            gridTemplateColumns: 'repeat(2, 1fr)',
-            gap: '2.5rem',
-            marginBottom: '6rem'
-          }}
+          className="founders-list"
+          style={{ marginBottom: '6rem', borderTop: '1px solid rgba(255, 255, 255, 0.25)' }}
         >
-          {founders.map((f) => (
-            <div
+          {founders.map((f, i) => (
+            <article
               key={f.name}
+              className="founder-row"
               style={{
-                backgroundColor: 'rgba(255, 255, 255, 0.04)',
-                border: '1px solid rgba(255, 255, 255, 0.1)',
-                borderRadius: '20px',
-                padding: '3rem 2.5rem',
-                display: 'flex',
-                flexDirection: 'column',
-                justifyContent: 'space-between',
+                display: 'grid',
+                gridTemplateColumns: 'minmax(0, 1.1fr) minmax(0, 1fr)',
+                gap: '2rem 3rem',
+                padding: '3.5rem 0',
+                borderBottom: '1px solid rgba(255, 255, 255, 0.25)',
                 willChange: 'transform, opacity'
               }}
             >
               <div>
-                <div
+                <h3
                   style={{
-                    display: 'flex',
-                    alignItems: 'center',
-                    gap: '1.2rem',
-                    marginBottom: '1.8rem'
+                    fontFamily: 'var(--font-intro, sans-serif)',
+                    fontSize: 'clamp(2.4rem, 4.6vw, 4.2rem)',
+                    fontWeight: 900,
+                    letterSpacing: '-0.04em',
+                    lineHeight: 0.95,
+                    color: '#FFFFFF',
+                    margin: '0 0 1.2rem 0',
+                    textTransform: 'uppercase'
                   }}
                 >
-                  <div
-                    style={{
-                      width: '64px',
-                      height: '64px',
-                      borderRadius: '50%',
-                      backgroundColor: '#FFFFFF',
-                      color: '#0F1017',
-                      display: 'flex',
-                      alignItems: 'center',
-                      justifyContent: 'center',
-                      fontFamily: 'var(--font-mono, monospace)',
-                      fontSize: '1.4rem',
-                      fontWeight: 900
-                    }}
-                    alt=""
-                    aria-hidden="true"
-                    data-placeholder={f.name === 'Oshim Kher' ? 'oshim-kher-portrait.jpg' : 'aishwarya-soni-portrait.jpg'}
-                  >
-                    {f.initials}
-                  </div>
-                  <div>
-                    <h3
-                      style={{
-                        fontFamily: 'var(--font-intro, sans-serif)',
-                        fontSize: '1.9rem',
-                        fontWeight: 900,
-                        color: '#FFFFFF',
-                        margin: '0 0 0.3rem 0',
-                        textTransform: 'uppercase',
-                        letterSpacing: '-0.02em'
-                      }}
-                    >
-                      {f.name}
-                    </h3>
-                    <div
-                      style={{
-                        fontFamily: 'var(--font-mono, monospace)',
-                        fontSize: '0.82rem',
-                        fontWeight: 700,
-                        letterSpacing: '0.08em',
-                        color: '#FFFFFF',
-                        marginBottom: '0.35rem'
-                      }}
-                    >
-                      {f.title}
-                    </div>
-                    <span
-                      style={{
-                        fontFamily: 'var(--font-mono, monospace)',
-                        fontSize: '0.72rem',
-                        fontWeight: 800,
-                        letterSpacing: '0.14em',
-                        color: 'rgba(255, 255, 255, 0.5)',
-                        textTransform: 'uppercase',
-                        display: 'block'
-                      }}
-                    >
-                      {f.role}
-                    </span>
-                  </div>
+                  {f.name}
+                </h3>
+                <div
+                  style={{
+                    fontFamily: 'var(--font-mono, monospace)',
+                    fontSize: '0.8rem',
+                    fontWeight: 700,
+                    letterSpacing: '0.08em',
+                    color: '#FFFFFF',
+                    marginBottom: '0.4rem'
+                  }}
+                >
+                  {f.title}
                 </div>
+                <span
+                  style={{
+                    fontFamily: 'var(--font-mono, monospace)',
+                    fontSize: '0.7rem',
+                    fontWeight: 700,
+                    letterSpacing: '0.14em',
+                    color: 'rgba(255, 255, 255, 0.5)',
+                    textTransform: 'uppercase',
+                    display: 'block'
+                  }}
+                >
+                  {f.role}
+                </span>
+              </div>
 
+              <div>
                 <p
                   style={{
-                    fontSize: '0.98rem',
-                    lineHeight: 1.65,
-                    color: 'rgba(255, 255, 255, 0.72)',
-                    margin: '0 0 2rem 0'
+                    fontSize: '1rem',
+                    lineHeight: 1.7,
+                    color: 'rgba(255, 255, 255, 0.75)',
+                    margin: '0 0 1.8rem 0'
                   }}
                 >
                   {f.bio}
                 </p>
+                <p
+                  style={{
+                    fontFamily: 'var(--font-mono, monospace)',
+                    fontSize: '0.72rem',
+                    fontWeight: 700,
+                    letterSpacing: '0.14em',
+                    textTransform: 'uppercase',
+                    color: 'rgba(255, 255, 255, 0.6)',
+                    margin: 0
+                  }}
+                >
+                  {f.stat1.value} {f.stat1.label} &nbsp;/&nbsp; {f.stat2.value} {f.stat2.label}
+                </p>
               </div>
-
-              <div
-                style={{
-                  display: 'grid',
-                  gridTemplateColumns: 'repeat(2, 1fr)',
-                  gap: '1.5rem',
-                  borderTop: '1px solid rgba(255, 255, 255, 0.1)',
-                  paddingTop: '1.5rem'
-                }}
-              >
-                <div>
-                  <div
-                    style={{
-                      fontFamily: 'var(--font-intro, sans-serif)',
-                      fontSize: '1.6rem',
-                      fontWeight: 900,
-                      color: '#FFFFFF',
-                      marginBottom: '0.2rem'
-                    }}
-                  >
-                    {f.stat1.value}
-                  </div>
-                  <div
-                    style={{
-                      fontFamily: 'var(--font-mono, monospace)',
-                      fontSize: '0.7rem',
-                      fontWeight: 700,
-                      letterSpacing: '0.14em',
-                      color: 'rgba(255, 255, 255, 0.45)',
-                      textTransform: 'uppercase'
-                    }}
-                  >
-                    {f.stat1.label}
-                  </div>
-                </div>
-
-                <div>
-                  <div
-                    style={{
-                      fontFamily: 'var(--font-intro, sans-serif)',
-                      fontSize: '1.6rem',
-                      fontWeight: 900,
-                      color: '#FFFFFF',
-                      marginBottom: '0.2rem'
-                    }}
-                  >
-                    {f.stat2.value}
-                  </div>
-                  <div
-                    style={{
-                      fontFamily: 'var(--font-mono, monospace)',
-                      fontSize: '0.7rem',
-                      fontWeight: 700,
-                      letterSpacing: '0.14em',
-                      color: 'rgba(255, 255, 255, 0.45)',
-                      textTransform: 'uppercase'
-                    }}
-                  >
-                    {f.stat2.label}
-                  </div>
-                </div>
-              </div>
-            </div>
+            </article>
           ))}
         </div>
 
@@ -356,13 +273,12 @@ export default function FoundersSection() {
 
           <Link
             href="/book"
+            className="btn-book btn-book--on-dark"
             style={{
               display: 'inline-flex',
               alignItems: 'center',
               gap: '10px',
               padding: '1.05rem 2.6rem',
-              backgroundColor: '#FFFFFF',
-              color: '#0F1017',
               borderRadius: '9999px',
               fontFamily: 'var(--font-mono, monospace)',
               fontSize: '0.82rem',
@@ -380,8 +296,9 @@ export default function FoundersSection() {
 
       <style>{`
         @media (max-width: 900px) {
-          .founders-grid {
+          .founder-row {
             grid-template-columns: 1fr !important;
+            padding: 2.5rem 0 !important;
           }
         }
       `}</style>

@@ -230,16 +230,13 @@ export default function MTMSection({ sequenceState }) {
         >
           <Link
             href="/book"
-            className="nav-cta-btn"
+            className="nav-cta-btn btn-book btn-book--on-dark"
             style={{
               display: 'inline-flex',
               alignItems: 'center',
               gap: '10px',
               padding: '1rem 2.5rem',
               borderRadius: '9999px',
-              backgroundColor: '#FFFFFF',
-              color: '#0F1017',
-              border: '1px solid #FFFFFF',
               fontFamily: 'var(--font-mono, monospace)',
               fontSize: '0.88rem',
               fontWeight: 800,

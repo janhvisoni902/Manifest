@@ -273,6 +273,7 @@ export default function FoundersPage({ onScheduleCall }) {
             </p>
             <Link
               href="/book"
+              className="btn-book"
               onClick={(e) => {
                 if (onScheduleCall) {
                   e.preventDefault();

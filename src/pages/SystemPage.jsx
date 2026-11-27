@@ -1,4 +1,4 @@
-import React, { useEffect, useLayoutEffect, useRef } from 'react';
+import React, { useEffect, useRef } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import Footer from '../components/Footer';
@@ -71,11 +71,7 @@ export default function SystemPage() {
     };
   }, []);
 
-  // Always start at the top, via Lenis.
-  useLayoutEffect(() => {
-    if (window.lenis) window.lenis.scrollTo(0, { immediate: true });
-    else window.scrollTo(0, 0);
-  }, []);
+
 
   useEffect(() => {
     const root = rootRef.current;

@@ -101,6 +101,7 @@ export default function MobileStickyBar({ onScheduleCall }) {
     >
       <Link
         href="/book"
+        className="btn-book"
         onClick={(e) => {
           if (onScheduleCall) {
             e.preventDefault();

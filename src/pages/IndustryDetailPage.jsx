@@ -8,9 +8,7 @@ export default function IndustryDetailPage({ slug }) {
 
   useEffect(() => {
     document.title = `${industry.title} | Manifest Tech Media`;
-    window.scrollTo(0, 0);
     if (window.lenis) {
-      window.lenis.scrollTo(0, { immediate: true });
       window.lenis.resize();
     }
   }, [industry, slug]);
