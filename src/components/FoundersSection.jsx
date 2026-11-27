@@ -2,7 +2,6 @@ import React, { useEffect, useRef } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { Link } from '../lib/router';
-import FAQSection from './FAQSection';
 import { isDebugMode } from '../lib/hitch';
 import { revealDuration, revealStagger, softerEase } from '../lib/scrollPace';
 
@@ -232,9 +231,6 @@ export default function FoundersSection() {
           ))}
         </div>
 
-        {/* FAQ SECTION */}
-        <FAQSection />
-
         {/* BOTTOM STRATEGY CALL BANNER */}
         <div
           style={{
@@ -242,7 +238,7 @@ export default function FoundersSection() {
             paddingTop: '4.5rem',
             textAlign: 'center',
             maxWidth: '750px',
-            margin: '0 auto',
+            margin: '5rem auto 0 auto',
             willChange: 'transform, opacity'
           }}
         >

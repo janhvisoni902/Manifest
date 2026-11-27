@@ -8,6 +8,7 @@ import WhatWeDo from '../components/mtm/WhatWeDo';
 import WhyChooseUs from '../components/WhyChooseUs';
 import WhoWeWorkWith from '../components/WhoWeWorkWith';
 import FoundersSection from '../components/FoundersSection';
+import FAQSection from '../components/FAQSection';
 import Footer from '../components/Footer';
 import WelcomeModal from '../components/WelcomeModal';
 import StrategyModal from '../components/mtm/StrategyModal';
@@ -185,7 +186,10 @@ export default function Home({ sequenceState, onSkipAll }) {
           {/* 07: Founders Section */}
           <FoundersSection />
 
-          {/* 08: Footer */}
+          {/* 08: Common Questions */}
+          <FAQSection />
+
+          {/* 09: Footer */}
           <Footer />
         </>
       )}
