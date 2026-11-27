@@ -84,6 +84,11 @@ export default function WhatWeDo() {
           t += hold;
         });
 
+        // Hold segment at the end so #system stays pinned while #why-choose-us slides up on top of it
+        const slideOverDuration = 1 / 0.95; // (window.innerHeight / UNIT()) = 1 / 0.95
+        tl.to({}, { duration: slideOverDuration }, t);
+        t += slideOverDuration;
+
         const st = ScrollTrigger.create({
           trigger: triggerEl,
           start: 'top top',

@@ -51,7 +51,7 @@ export default function WhyChooseUs() {
       id="why-choose-us"
       style={{
         position: 'relative',
-        zIndex: 2,
+        zIndex: 10,
         width: '100%',
         backgroundColor: '#0F1017',
         color: '#FFFFFF',
@@ -129,6 +129,17 @@ export default function WhyChooseUs() {
           </Link>
         </div>
       </div>
+
+      <style>{`
+        @media (min-width: 768px) and (prefers-reduced-motion: no-preference) {
+          #why-choose-us {
+            margin-top: -100svh !important;
+            position: relative !important;
+            z-index: 10 !important;
+            box-shadow: 0 -30px 60px rgba(0, 0, 0, 0.45);
+          }
+        }
+      `}</style>
     </section>
   );
 }
