@@ -26,3 +26,7 @@ dist-ssr
 *.sw?
 Manifest Marketing Testimonial.mp4
 public/videos/manifest-marketing-testimonial.mp4
+
+dist.zip
+Manifest Marketing Testimonial Video 1.mp4
+public/clients/videos/video-1.mp4
