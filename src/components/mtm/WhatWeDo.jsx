@@ -27,7 +27,7 @@ const READ_MORE_LABEL = 'Read more about it →';
 const HOLD_MIN = 0.4;
 const HOLD_MAX = 0.65;
 const UNIT = () => window.innerHeight * 0.95;
-const SNAP_DELAY_MS = 140;
+const SNAP_DELAY_MS = 450;
 const SNAP_DURATION = [0.25, 0.7];
 const MOVE_EASE = 'power1.inOut';
 const STRICT_PAGING = false;
@@ -123,6 +123,12 @@ export default function WhatWeDo() {
         const settle = () => {
           if (snapping || !st.isActive) return;
           if (document.body.style.overflow === 'hidden') return; // intro / restore still running
+          // Never interrupt active Lenis momentum
+          if (window.lenis && Math.abs(window.lenis.velocity) > 0.05) {
+            clearTimeout(snapTimer);
+            snapTimer = setTimeout(settle, SNAP_DELAY_MS);
+            return;
+          }
           const time = st.progress * tl.duration();
           // The first and last panels release freely in their outer half (hand-off zones).
           if (time <= centers[0] || time >= centers[centers.length - 1]) return;
