@@ -795,10 +795,32 @@ a {
   position: relative;
   overflow: hidden;
   isolation: isolate;
-  background-color: #111 !important;
+  background-color: #141414 !important;
   color: #fff !important;
   box-shadow: none !important;
   cursor: pointer;
+  transition: color 0.3s ease;
+}
+/* Navbar Book a Strategy Call button: white resting, maroon slide-in on hover */
+#main-nav .btn-book {
+  background-color: #ffffff !important;
+  color: #181818 !important;
+  border: 1px solid rgba(0, 0, 0, 0.14) !important;
+}
+#main-nav .btn-book:focus-visible {
+  color: #ffffff !important;
+}
+@media (hover: hover) {
+  #main-nav .btn-book:hover {
+    color: #ffffff !important;
+    border-color: var(--color-accent-burgundy, #7A2331) !important;
+  }
+}
+@media (hover: none) {
+  #main-nav .btn-book:active {
+    color: #ffffff !important;
+    border-color: var(--color-accent-burgundy, #7A2331) !important;
+  }
 }
 .btn-book::before {
   content: '';
