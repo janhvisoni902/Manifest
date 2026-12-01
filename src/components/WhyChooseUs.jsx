@@ -134,7 +134,16 @@ export default function WhyChooseUs() {
             margin-top: -100svh !important;
             position: relative !important;
             z-index: 10 !important;
-            box-shadow: 0 -30px 60px rgba(0, 0, 0, 0.25);
+          }
+          #why-choose-us::before {
+            content: '';
+            position: absolute;
+            top: -28px;
+            left: 0;
+            right: 0;
+            height: 28px;
+            background: linear-gradient(to top, rgba(0, 0, 0, 0.16), transparent);
+            pointer-events: none;
           }
         }
       `}</style>

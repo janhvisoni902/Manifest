@@ -317,7 +317,7 @@ export default function WhatWeDo() {
             height: '100svh',
             zIndex: 2,
             backgroundColor: 'var(--color-bg)',
-            boxShadow: '-30px 0 60px rgba(0, 0, 0, 0.22)',
+            borderLeft: '1px solid rgba(0, 0, 0, 0.08)',
             display: 'flex',
             flexDirection: 'column',
             justifyContent: 'center',
