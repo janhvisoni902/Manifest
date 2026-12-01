@@ -65,7 +65,7 @@ const ScrollReveal = ({
             scroller,
             start,
             end: rotationEnd,
-            scrub: true
+            scrub: 1
           }
         }
       );
@@ -86,7 +86,7 @@ const ScrollReveal = ({
             scroller,
             start: wordStart,
             end: wordAnimationEnd,
-            scrub: true
+            scrub: 1
           }
         }
       );
@@ -104,7 +104,7 @@ const ScrollReveal = ({
               scroller,
               start: wordStart,
               end: wordAnimationEnd,
-              scrub: true
+              scrub: 1
             }
           }
         );

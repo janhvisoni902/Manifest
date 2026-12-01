@@ -35,6 +35,8 @@ const STRICT_PAGING = false;
 export default function WhatWeDo() {
   const triggerRef = useRef(null);
   const trackRef = useRef(null);
+  const stackInnerRef = useRef(null);
+  const stackOverlayRef = useRef(null);
 
   useEffect(() => {
     const triggerEl = triggerRef.current;
@@ -193,6 +195,42 @@ export default function WhatWeDo() {
     return () => mm.revert();
   }, []);
 
+  // Stacked-section effect: darken + slightly scale #system as #why-choose-us slides over it
+  useEffect(() => {
+    const innerEl = stackInnerRef.current;
+    const overlayEl = stackOverlayRef.current;
+    const nextSection = document.getElementById('why-choose-us');
+    if (!innerEl || !overlayEl || !nextSection) return;
+
+    const mm = gsap.matchMedia();
+
+    mm.add(
+      {
+        isDesktop: '(min-width: 768px) and (prefers-reduced-motion: no-preference)',
+        isMobile: '(max-width: 767px) and (prefers-reduced-motion: no-preference)'
+      },
+      (context) => {
+        const { isDesktop } = context.conditions;
+        const tl = gsap.timeline({
+          scrollTrigger: {
+            trigger: nextSection,
+            start: 'top bottom',
+            end: 'top top',
+            scrub: 1,
+            invalidateOnRefresh: true
+          }
+        });
+
+        tl.to(overlayEl, { opacity: 0.5, ease: 'none' }, 0);
+        if (isDesktop) {
+          tl.to(innerEl, { scale: 0.94, y: -30, ease: 'none' }, 0);
+        }
+      }
+    );
+
+    return () => mm.revert();
+  }, []);
+
   return (
     <section
       ref={triggerRef}
@@ -210,6 +248,17 @@ export default function WhatWeDo() {
         padding: 0
       }}
     >
+      <div
+        ref={stackInnerRef}
+        className="stack-inner"
+        style={{
+          position: 'relative',
+          width: '100%',
+          height: '100%',
+          transformOrigin: 'center top',
+          willChange: 'transform'
+        }}
+      >
       <div
         ref={trackRef}
         className="horizontal-scroll-track"
@@ -339,6 +388,22 @@ export default function WhatWeDo() {
         </div>
 
       </div>
+      </div>
+
+      <div
+        ref={stackOverlayRef}
+        className="stack-overlay"
+        aria-hidden="true"
+        style={{
+          position: 'absolute',
+          inset: 0,
+          backgroundColor: '#000000',
+          opacity: 0,
+          pointerEvents: 'none',
+          zIndex: 20,
+          willChange: 'opacity'
+        }}
+      />
 
       <style>{`
         @media (max-width: 767px), (prefers-reduced-motion: reduce) {

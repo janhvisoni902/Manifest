@@ -4,7 +4,6 @@ import 'lenis/dist/lenis.css';
 import { gsap, ScrollTrigger } from './lib/gsap';
 import { RouterProvider, useRouter } from './lib/router';
 import { initGlobalRefreshListeners } from './lib/refresh';
-import { scaleDuration, scaleWheel } from './lib/scrollPace';
 import './lib/utm.js';
 
 // Navigation & Structure
@@ -24,6 +23,8 @@ const BookPage = lazy(() => import('./pages/BookPage'));
 const PrivacyPage = lazy(() => import('./pages/PrivacyPage'));
 const TermsPage = lazy(() => import('./pages/TermsPage'));
 const IndustryDetailPage = lazy(() => import('./pages/IndustryDetailPage'));
+
+const LENIS_LERP = 0.075; // Tune: 0.06 floatier, 0.1 snappier
 
 function AppContent() {
   const { pathname } = useRouter();
@@ -132,12 +133,11 @@ function AppContent() {
       window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
     const lenis = new Lenis({
-      duration: prefersReduced ? 0.001 : 1.3,
-      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+      lerp: prefersReduced ? 1 : LENIS_LERP,
       orientation: 'vertical',
       gestureOrientation: 'vertical',
       smoothWheel: !prefersReduced,
-      wheelMultiplier: prefersReduced ? 1 : scaleWheel(1),
+      wheelMultiplier: 1,
       touchMultiplier: 2
     });
 
@@ -162,8 +162,8 @@ function AppContent() {
       handleMotionChange = (e) => {
         if (lenisRef.current) {
           lenisRef.current.options.smoothWheel = !e.matches;
-          lenisRef.current.options.duration = e.matches ? 0.001 : scaleDuration(1.2);
-          lenisRef.current.options.wheelMultiplier = e.matches ? 1 : scaleWheel(1);
+          lenisRef.current.options.lerp = e.matches ? 1 : LENIS_LERP;
+          lenisRef.current.options.wheelMultiplier = 1;
         }
       };
       if (motionQuery.addEventListener) {

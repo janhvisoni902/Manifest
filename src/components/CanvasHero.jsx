@@ -179,7 +179,6 @@ export default function CanvasHero({ sequenceState }) {
               const scrubProgress = Math.min(1.0, Math.max(0.0, self.progress));
               const frameIndex = Math.min(CONFIG.frameCount - 1, Math.floor(scrubProgress * (CONFIG.frameCount - 1)));
               renderFrame(frameIndex);
-              setActiveFrame(frameIndex + 1);
 
               // Phase 2: MANIFEST Typography Overlay (Frames 60–120)
               let manifestOpacity = 0;
