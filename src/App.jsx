@@ -24,7 +24,7 @@ const PrivacyPage = lazy(() => import('./pages/PrivacyPage'));
 const TermsPage = lazy(() => import('./pages/TermsPage'));
 const IndustryDetailPage = lazy(() => import('./pages/IndustryDetailPage'));
 
-const LENIS_LERP = 0.075; // Tune: 0.06 floatier, 0.1 snappier
+const LENIS_LERP = 0.06; // Tune: 0.06 floatier, 0.1 snappier
 
 function AppContent() {
   const { pathname } = useRouter();
