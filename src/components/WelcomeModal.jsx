@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useRef, useCallback } from 'react';
+import { lockScroll, unlockScroll } from '../lib/scrollLock';
 import { useRouter } from '../lib/router';
 import { contactInfo } from '../data/contact';
 
@@ -85,9 +86,10 @@ export default function WelcomeModal({ isSequenceFinished, onScheduleCall }) {
     }
   }, []);
 
-  // Keyboard accessibility: Escape key & Focus Trap
+  // Keyboard accessibility: Escape key & Focus Trap + scroll lock
   useEffect(() => {
     if (!isOpen) return;
+    lockScroll();
 
     const handleKeyDown = (e) => {
       if (e.key === 'Escape') {
@@ -132,6 +134,7 @@ export default function WelcomeModal({ isSequenceFinished, onScheduleCall }) {
     return () => {
       window.removeEventListener('keydown', handleKeyDown);
       clearTimeout(focusTimer);
+      unlockScroll();
     };
   }, [isOpen, viewMode, handleDismiss]);
 
@@ -244,6 +247,7 @@ export default function WelcomeModal({ isSequenceFinished, onScheduleCall }) {
       <div
         ref={modalRef}
         className="welcome-modal-card"
+        data-lenis-prevent
         style={{
           backgroundColor: '#0F1017',
           color: '#FFFFFF',

@@ -238,17 +238,10 @@
 }
 
 /* Lenis Integration */
-html.lenis, html.lenis body {
-  height: auto;
-}
-
-.lenis.lenis-smooth {
-  scroll-behavior: auto !important;
-}
-
-.lenis.lenis-stopped {
-  overflow: hidden;
-}
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+.lenis.lenis-smooth [data-lenis-prevent] { overscroll-behavior: contain; }
+.lenis.lenis-stopped { overflow: hidden; }
 
 /* Hide scrollbar visually while keeping full scroll functionality site-wide */
 html {
@@ -297,18 +290,21 @@ html, body {
   font-family: var(--font-body);
   font-size: var(--fs-body);
   line-height: 1.6;
-  overflow-x: hidden !important;
   max-width: 100vw;
   width: 100%;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
+body {
+  overflow-x: clip;
+}
+
 /* Layout resets on #root & container wrappers */
 #root, .app-container, main {
   width: 100%;
   max-width: 100vw;
-  overflow-x: hidden !important;
+  overflow-x: clip;
   position: relative;
 }
 

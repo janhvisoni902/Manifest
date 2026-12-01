@@ -18,6 +18,7 @@ export function initGlobalRefreshListeners() {
   window.addEventListener('resize', handleRefresh);
   window.addEventListener('orientationchange', handleRefresh);
   window.addEventListener('fullscreenchange', handleRefresh);
+  window.addEventListener('load', handleRefresh);
 
   if (document.fonts) {
     document.fonts.ready.then(() => debouncedRefresh(150));
@@ -27,5 +28,6 @@ export function initGlobalRefreshListeners() {
     window.removeEventListener('resize', handleRefresh);
     window.removeEventListener('orientationchange', handleRefresh);
     window.removeEventListener('fullscreenchange', handleRefresh);
+    window.removeEventListener('load', handleRefresh);
   };
 }

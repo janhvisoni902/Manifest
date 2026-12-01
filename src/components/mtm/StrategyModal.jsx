@@ -1,6 +1,12 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
+import { lockScroll, unlockScroll } from '../../lib/scrollLock';
 
 export default function StrategyModal({ isOpen, onClose }) {
+  useEffect(() => {
+    if (!isOpen) return;
+    lockScroll();
+    return () => unlockScroll();
+  }, [isOpen]);
   const [formData, setFormData] = useState({
     name: '',
     email: '',
@@ -98,6 +104,7 @@ export default function StrategyModal({ isOpen, onClose }) {
       onClick={onClose}
     >
       <div
+        data-lenis-prevent
         style={{
           backgroundColor: '#0F1017',
           border: '1px solid rgba(255, 255, 255, 0.15)',

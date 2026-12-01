@@ -132,7 +132,7 @@ function AppContent() {
       window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
     const lenis = new Lenis({
-      duration: prefersReduced ? 0.001 : scaleDuration(1.2),
+      duration: prefersReduced ? 0.001 : 1.3,
       easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
       orientation: 'vertical',
       gestureOrientation: 'vertical',
@@ -182,10 +182,10 @@ function AppContent() {
         }
       }
       cleanupRefresh();
+      gsap.ticker.remove(tick);
       lenis.off('scroll', ScrollTrigger.update);
       lenis.destroy();
-      gsap.ticker.remove(tick);
-      window.lenis = null;
+      delete window.lenis;
       document.body.style.overflow = '';
     };
   }, []);
@@ -253,10 +253,16 @@ function AppContent() {
     if (lenisRef.current) {
       lenisRef.current.scrollTo(0, { immediate: true });
     }
+    let rafId = null;
     const timer = setTimeout(() => {
-      ScrollTrigger.refresh();
+      rafId = requestAnimationFrame(() => {
+        ScrollTrigger.refresh();
+      });
     }, 100);
-    return () => clearTimeout(timer);
+    return () => {
+      clearTimeout(timer);
+      if (rafId) cancelAnimationFrame(rafId);
+    };
   }, [pathname]);
 
   // Page Transition Route Handler

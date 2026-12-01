@@ -28,6 +28,7 @@ function scrollToHash(hash) {
   const dur = anchorDuration(dist);
   if (window.lenis) {
     window.lenis.scrollTo(el, {
+      offset: -88,
       duration: dur,
       easing: (t) => 1 - Math.pow(1 - t, 3),
       lock: false

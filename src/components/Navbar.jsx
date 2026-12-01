@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { Link, useRouter } from '../lib/router';
 import { useIntro } from '../lib/introContext';
+import { lockScroll, unlockScroll } from '../lib/scrollLock';
 
 const SHOW_CASE_STUDIES = false;
 
@@ -61,23 +62,10 @@ export default function Navbar({ onScheduleCall }) {
 
   // Lock / restore scroll when mobile menu is open
   useEffect(() => {
-    if (mobileMenuOpen) {
-      document.body.style.overflow = 'hidden';
-      if (window.lenis) {
-        window.lenis.stop();
-      }
-    } else {
-      document.body.style.overflow = '';
-      if (window.lenis) {
-        window.lenis.start();
-      }
-    }
-
+    if (!mobileMenuOpen) return;
+    lockScroll();
     return () => {
-      document.body.style.overflow = '';
-      if (window.lenis) {
-        window.lenis.start();
-      }
+      unlockScroll();
     };
   }, [mobileMenuOpen]);
 
@@ -276,12 +264,14 @@ export default function Navbar({ onScheduleCall }) {
           role="dialog"
           aria-modal="true"
           aria-label="Navigation Menu"
+          data-lenis-prevent
           style={{
             position: 'fixed',
             top: 0,
             left: 0,
             width: '100vw',
             height: '100dvh',
+            overflowY: 'auto',
             backgroundColor: 'rgba(15, 16, 23, 0.96)',
             backdropFilter: 'blur(20px)',
             WebkitBackdropFilter: 'blur(20px)',

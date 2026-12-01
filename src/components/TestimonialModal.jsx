@@ -1,4 +1,5 @@
 import React, { useEffect, useRef } from 'react';
+import { lockScroll, unlockScroll } from '../lib/scrollLock';
 
 /**
  * Helper to extract YouTube video ID from various URL formats
@@ -38,10 +39,7 @@ export default function TestimonialModal({ isOpen, onClose, testimonial }) {
     if (!isOpen) return;
 
     // Lock body scroll and pause Lenis smoothly
-    document.body.style.overflow = 'hidden';
-    if (window.lenis) {
-      window.lenis.stop();
-    }
+    lockScroll();
 
     // Auto focus close button on open
     const timer = setTimeout(() => {
@@ -85,11 +83,8 @@ export default function TestimonialModal({ isOpen, onClose, testimonial }) {
     return () => {
       clearTimeout(timer);
       window.removeEventListener('keydown', handleKeyDown);
-      document.body.style.overflow = '';
-      if (window.lenis) {
-        window.lenis.start();
-        window.lenis.resize();
-      }
+      unlockScroll();
+      window.lenis?.resize();
     };
   }, [isOpen, onClose]);
 
@@ -211,6 +206,7 @@ export default function TestimonialModal({ isOpen, onClose, testimonial }) {
     >
       <div
         ref={modalRef}
+        data-lenis-prevent
         style={{
           backgroundColor: '#12131A',
           border: '1px solid rgba(255, 255, 255, 0.12)',
