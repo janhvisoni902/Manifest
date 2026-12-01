@@ -14,35 +14,33 @@ export default function WhyChooseUs() {
 
   useEffect(() => {
     const el = sectionRef.current;
-    if (!el) return;
+    const hero = heroRef.current;
+    if (!el || !hero) return;
+
+    const isReduced =
+      typeof window !== 'undefined' &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (isReduced) return;
 
     const DEBUG = isDebugMode();
+    const ctx = gsap.context(() => {
+      gsap.from(hero.children, {
+        y: 35,
+        opacity: 0,
+        duration: revealDuration(0.7),
+        stagger: revealStagger(0.12),
+        ease: softerEase('power3.out'),
+        scrollTrigger: {
+          trigger: el,
+          start: 'top 75%',
+          once: true,
+          markers: DEBUG,
+          invalidateOnRefresh: true
+        }
+      });
+    }, el);
 
-    const animateContent = () => {
-      if (heroRef.current) {
-        gsap.fromTo(
-          heroRef.current.children,
-          { y: 35, opacity: 0 },
-          {
-            y: 0,
-            opacity: 1,
-            duration: revealDuration(0.7),
-            stagger: revealStagger(0.12),
-            ease: softerEase('power3.out')
-          }
-        );
-      }
-    };
-
-    const trigger = ScrollTrigger.create({
-      trigger: el,
-      start: 'top 70%',
-      markers: DEBUG,
-      invalidateOnRefresh: true,
-      onEnter: animateContent
-    });
-
-    return () => trigger.kill();
+    return () => ctx.revert();
   }, []);
 
   return (

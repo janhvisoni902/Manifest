@@ -16,29 +16,30 @@ export default function FoundersSection() {
     const content = contentRef.current;
     if (!el || !content) return;
 
+    const isReduced =
+      typeof window !== 'undefined' &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (isReduced) return;
+
     const DEBUG = isDebugMode();
+    const ctx = gsap.context(() => {
+      gsap.from(content.children, {
+        y: 35,
+        opacity: 0,
+        duration: revealDuration(0.7),
+        stagger: revealStagger(0.12),
+        ease: softerEase('power3.out'),
+        scrollTrigger: {
+          trigger: el,
+          start: 'top 75%',
+          once: true,
+          markers: DEBUG,
+          invalidateOnRefresh: true
+        }
+      });
+    }, el);
 
-    const trigger = ScrollTrigger.create({
-      trigger: el,
-      start: 'top 70%',
-      markers: DEBUG,
-      invalidateOnRefresh: true,
-      onEnter: () => {
-        gsap.fromTo(
-          content.children,
-          { y: 35, opacity: 0 },
-          {
-            y: 0,
-            opacity: 1,
-            duration: revealDuration(0.7),
-            stagger: revealStagger(0.12),
-            ease: softerEase('power3.out')
-          }
-        );
-      }
-    });
-
-    return () => trigger.kill();
+    return () => ctx.revert();
   }, []);
 
   const founders = [

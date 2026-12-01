@@ -1,4 +1,4 @@
-import React, { useEffect, useLayoutEffect, useState, useRef } from 'react';
+import React, { Suspense, lazy, useEffect, useLayoutEffect, useState, useRef } from 'react';
 import Lenis from 'lenis';
 import 'lenis/dist/lenis.css';
 import { gsap, ScrollTrigger } from './lib/gsap';
@@ -14,17 +14,16 @@ import MobileStickyBar from './components/MobileStickyBar';
 import { IntroContext } from './lib/introContext';
 import { BookingProvider } from './lib/bookingContext';
 
-// Pages
+// Pages (eagerly load Home; lazy-load secondary routes for faster initial load)
 import Home from './pages/Home';
-import CaseStudiesPage from './pages/CaseStudiesPage';
-import SystemPage from './pages/SystemPage';
-import ClientsPage from './pages/ClientsPage';
-import AboutPage from './pages/AboutPage';
-import BookPage from './pages/BookPage';
-import PrivacyPage from './pages/PrivacyPage';
-import TermsPage from './pages/TermsPage';
-
-import IndustryDetailPage from './pages/IndustryDetailPage';
+const CaseStudiesPage = lazy(() => import('./pages/CaseStudiesPage'));
+const SystemPage = lazy(() => import('./pages/SystemPage'));
+const ClientsPage = lazy(() => import('./pages/ClientsPage'));
+const AboutPage = lazy(() => import('./pages/AboutPage'));
+const BookPage = lazy(() => import('./pages/BookPage'));
+const PrivacyPage = lazy(() => import('./pages/PrivacyPage'));
+const TermsPage = lazy(() => import('./pages/TermsPage'));
+const IndustryDetailPage = lazy(() => import('./pages/IndustryDetailPage'));
 
 function AppContent() {
   const { pathname } = useRouter();
@@ -53,19 +52,24 @@ function AppContent() {
     }
   }, []);
 
-  // Save scroll position for the current path
+  // Save scroll position for the current path (debounced to avoid sync storage I/O per scroll frame)
   useEffect(() => {
+    let saveTimer = null;
     const handleScroll = () => {
-      try {
-        const y = window.scrollY || document.documentElement.scrollTop || 0;
-        sessionStorage.setItem(`manifest_scroll_${pathname}`, String(y));
-      } catch {
-        /* ignore */
-      }
+      if (saveTimer) clearTimeout(saveTimer);
+      saveTimer = setTimeout(() => {
+        try {
+          const y = window.scrollY || document.documentElement.scrollTop || 0;
+          sessionStorage.setItem(`manifest_scroll_${pathname}`, String(y));
+        } catch {
+          /* ignore */
+        }
+      }, 150);
     };
 
     window.addEventListener('scroll', handleScroll, { passive: true });
     return () => {
+      if (saveTimer) clearTimeout(saveTimer);
       window.removeEventListener('scroll', handleScroll);
     };
   }, [pathname]);
@@ -178,6 +182,7 @@ function AppContent() {
         }
       }
       cleanupRefresh();
+      lenis.off('scroll', ScrollTrigger.update);
       lenis.destroy();
       gsap.ticker.remove(tick);
       window.lenis = null;
@@ -188,6 +193,7 @@ function AppContent() {
   // Separate Scroll Lock / Unlock lifecycle during shimmery intro animation
   useEffect(() => {
     const lenis = lenisRef.current;
+    let cancelled = false;
 
     if (sequenceState !== 'completed') {
       if (lenis) lenis.stop();
@@ -211,7 +217,9 @@ function AppContent() {
         /* ignore */
       }
       document.fonts.ready.then(() => {
+        if (cancelled) return;
         requestAnimationFrame(() => {
+          if (cancelled) return;
           try {
             const saved = sessionStorage.getItem(`manifest_scroll_${pathname}`);
             if (saved !== null) {
@@ -230,6 +238,9 @@ function AppContent() {
         });
       });
     }
+    return () => {
+      cancelled = true;
+    };
   }, [sequenceState, pathname]);
 
   // Immediate scroll to top and ScrollTrigger refresh on route change
@@ -268,12 +279,13 @@ function AppContent() {
   // Layout stabilization checks
   useEffect(() => {
     if (transitionState === 'entering') {
-      setTimeout(() => {
+      const timer = setTimeout(() => {
         if (lenisRef.current) {
           lenisRef.current.resize();
         }
         ScrollTrigger.refresh();
       }, 150);
+      return () => clearTimeout(timer);
     }
   }, [displayPath, transitionState]);
 
@@ -345,7 +357,9 @@ function AppContent() {
             overflowX: 'clip'
           }}
         >
-          {renderActivePage(displayPath)}
+          <Suspense fallback={<div style={{ minHeight: '100vh', backgroundColor: '#0F1017' }} />}>
+            {renderActivePage(displayPath)}
+          </Suspense>
         </main>
 
         <MobileStickyBar />

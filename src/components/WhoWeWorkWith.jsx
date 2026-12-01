@@ -168,8 +168,6 @@ export default function WhoWeWorkWith() {
       </div>
 
       <style>{`
-        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@600;700&display=swap');
-
         .who-we-work-grid {
           display: grid;
           grid-template-columns: repeat(4, 1fr);

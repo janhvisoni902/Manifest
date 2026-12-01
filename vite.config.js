@@ -10,3 +10,4 @@ export default defineConfig({
     allowedHosts: ['unbuckled-backup-quarterly.ngrok-free.dev'],
   },
 })
+
