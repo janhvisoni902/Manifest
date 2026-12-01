@@ -5,9 +5,16 @@ import { Observer } from 'gsap/Observer';
 import { Link, assetUrl } from '../../lib/router';
 
 gsap.registerPlugin(ScrollTrigger, Observer);
+ScrollTrigger.config({ ignoreMobileResize: true });
 
 // Label of the button on the System page (change here).
 const READ_MORE_LABEL = 'Read more about it →';
+
+// Delayed shade constants (0 until 30% covered, then builds smoothly)
+const SHADE_COLOR = 'rgb(210, 210, 215)';
+const SHADE_MAX_OPACITY = 0.55;
+const SHADE_START = 'top 70%';
+const SHADE_END = 'top top';
 
 /* ==========================================================================
  * TUNABLE SETTINGS: horizontal scroll "hitch" (hold at each panel)
@@ -78,6 +85,16 @@ export default function WhatWeDo() {
               { xPercent: 0, duration: 1, ease: MOVE_EASE },
               t
             );
+            // Delayed soft grey-white shade on Panel 01 image: 0 until 30% covered, then builds to SHADE_MAX_OPACITY
+            const heroShadeEl = trackEl.querySelector('.what-we-do-hero-shade');
+            if (heroShadeEl) {
+              tl.fromTo(
+                heroShadeEl,
+                { opacity: 0 },
+                { opacity: SHADE_MAX_OPACITY, duration: 0.7, ease: 'none' },
+                t + 0.3
+              );
+            }
             t += 1;
           }
           const hold = holdFor(panel);
@@ -201,38 +218,32 @@ export default function WhatWeDo() {
     return () => mm.revert();
   }, []);
 
-  // Stacked-section effect: darken + slightly scale #system as #why-choose-us slides over it
+  // Stacked-section delayed shade: 0 until #why-choose-us covers 30% of viewport, then builds to SHADE_MAX_OPACITY
   useEffect(() => {
-    const innerEl = stackInnerRef.current;
     const overlayEl = stackOverlayRef.current;
-    const nextSection = document.getElementById('why-choose-us');
-    if (!innerEl || !overlayEl || !nextSection) return;
+    const incomingSection = document.getElementById('why-choose-us');
+    if (!overlayEl || !incomingSection) return;
 
     const mm = gsap.matchMedia();
 
-    mm.add(
-      {
-        isDesktop: '(min-width: 768px) and (prefers-reduced-motion: no-preference)',
-        isMobile: '(max-width: 767px) and (prefers-reduced-motion: no-preference)'
-      },
-      (context) => {
-        const { isDesktop } = context.conditions;
-        const tl = gsap.timeline({
+    mm.add('(prefers-reduced-motion: no-preference)', () => {
+      gsap.fromTo(
+        overlayEl,
+        { opacity: 0 },
+        {
+          opacity: SHADE_MAX_OPACITY,
+          ease: 'none',
+          immediateRender: false,
           scrollTrigger: {
-            trigger: nextSection,
-            start: 'top bottom',
-            end: 'top top',
-            scrub: 1,
+            trigger: incomingSection,
+            start: SHADE_START,
+            end: SHADE_END,
+            scrub: true,
             invalidateOnRefresh: true
           }
-        });
-
-        tl.to(overlayEl, { opacity: 0.5, ease: 'none' }, 0);
-        if (isDesktop) {
-          tl.to(innerEl, { scale: 0.94, y: -30, ease: 'none' }, 0);
         }
-      }
-    );
+      );
+    });
 
     return () => mm.revert();
   }, []);
@@ -300,9 +311,24 @@ export default function WhatWeDo() {
               width: '100%',
               height: '100%',
               objectFit: 'cover',
-              objectPosition: 'center 75%',
+              objectPosition: 'center 70%',
+              transform: 'scale(1.12)',
+              transformOrigin: 'center center',
               filter: 'grayscale(100%) contrast(105%)',
               display: 'block'
+            }}
+          />
+          <div
+            className="what-we-do-hero-shade"
+            aria-hidden="true"
+            style={{
+              position: 'absolute',
+              inset: 0,
+              backgroundColor: SHADE_COLOR,
+              opacity: 0,
+              pointerEvents: 'none',
+              zIndex: 2,
+              willChange: 'opacity'
             }}
           />
         </div>
@@ -403,7 +429,7 @@ export default function WhatWeDo() {
         style={{
           position: 'absolute',
           inset: 0,
-          backgroundColor: '#000000',
+          backgroundColor: SHADE_COLOR,
           opacity: 0,
           pointerEvents: 'none',
           zIndex: 20,
