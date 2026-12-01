@@ -346,7 +346,7 @@ export default function WhatWeDo() {
               margin: '0 0 2rem 0'
             }}
           >
-            We turn <span style={{ color: 'var(--color-accent-burgundy, #7A2331)' }}>clicks</span> into customers.
+            We turn clicks into <span style={{ color: 'var(--color-accent-burgundy, #7A2331)' }}>customers</span>.
 
           </h2>
           <p
