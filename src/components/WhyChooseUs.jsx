@@ -73,7 +73,7 @@ export default function WhyChooseUs() {
               maxWidth: '900px'
             }}
           >
-            What clients<br />
+            What <span style={{ color: 'var(--color-accent-burgundy, #7A2331)' }}>clients</span><br />
             say about us
           </h2>
           <p
@@ -115,7 +115,7 @@ export default function WhyChooseUs() {
               gap: '10px',
               padding: '0.9rem 2.2rem',
               borderRadius: '9999px',
-              fontFamily: 'var(--font-mono, monospace)',
+              fontFamily: 'var(--font-body)',
               fontSize: '0.8rem',
               fontWeight: 800,
               letterSpacing: '0.16em',

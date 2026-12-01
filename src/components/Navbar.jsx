@@ -201,6 +201,7 @@ export default function Navbar({ onScheduleCall }) {
             style={{
               borderRadius: '9999px',
               padding: '0.6rem 1.3rem',
+              fontFamily: 'var(--font-body)',
               fontSize: '0.78rem',
               fontWeight: 800,
               letterSpacing: '0.08em',

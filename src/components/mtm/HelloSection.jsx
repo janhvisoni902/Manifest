@@ -181,7 +181,7 @@ export default function HelloSection() {
         <p
           aria-label={statementText}
           style={{
-            fontSize: 'clamp(1.5rem, 1.35vw, 1.2rem)',
+            fontSize: 'clamp(1.05rem, 1.25vw, 1.25rem)',
             fontWeight: 500,
             letterSpacing: '-0.015em',
             lineHeight: 1.6,

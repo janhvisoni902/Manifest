@@ -159,6 +159,7 @@ export default function MTMSection({ sequenceState }) {
           textAlign: 'center',
           maxWidth: '1200px',
           margin: '0 auto',
+          paddingTop: 'clamp(4.5rem, 8vh, 6.5rem)',
           willChange: 'transform, opacity'
         }}
       >
@@ -237,7 +238,7 @@ export default function MTMSection({ sequenceState }) {
               gap: '10px',
               padding: '1rem 2.5rem',
               borderRadius: '9999px',
-              fontFamily: 'var(--font-mono, monospace)',
+              fontFamily: 'var(--font-body)',
               fontSize: '0.88rem',
               fontWeight: 800,
               letterSpacing: '0.12em',

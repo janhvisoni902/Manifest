@@ -297,7 +297,7 @@ export default function WhatWeDo() {
               margin: '0 0 2rem 0'
             }}
           >
-            We turn clicks into customers.
+            We turn <span style={{ color: 'var(--color-accent-burgundy, #7A2331)' }}>clicks</span> into customers.
 
           </h2>
           <p

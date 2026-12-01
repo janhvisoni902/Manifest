@@ -112,7 +112,7 @@ export default function WhoWeWorkWith() {
             margin: '0 0 clamp(72px, 9vw, 140px) 0'
           }}
         >
-          Who do we work with?
+          Who do we <span style={{ color: 'var(--color-accent-burgundy, #7A2331)' }}>work</span> with?
         </h2>
 
         {/* 4x2 Grid */}
@@ -153,7 +153,7 @@ export default function WhoWeWorkWith() {
               borderRadius: '9999px',
               backgroundColor: '#E9E9E9',
               color: '#1A1A1A',
-              fontFamily: 'var(--font-mono, monospace)',
+              fontFamily: 'var(--font-body)',
               fontSize: '0.8rem',
               fontWeight: 800,
               letterSpacing: '0.16em',
