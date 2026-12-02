@@ -208,7 +208,7 @@ export default function MTMSection({ sequenceState }) {
           className="animate-item"
           style={{
             fontFamily: 'var(--font-body, sans-serif)',
-            fontSize: 'clamp(1rem, 1.4vw, 1.25rem)',
+            fontSize: 'clamp(0.5rem, 1.4vw, 1.25rem)',
             lineHeight: 1.6,
             color: 'rgba(255, 255, 255, 0.78)',
             maxWidth: '780px',

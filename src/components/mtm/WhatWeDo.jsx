@@ -10,10 +10,10 @@ ScrollTrigger.config({ ignoreMobileResize: true });
 // Label of the button on the System page (change here).
 const READ_MORE_LABEL = 'Read more about it →';
 
-// Delayed shade constants (0 until 30% covered, then builds smoothly)
-const SHADE_COLOR = 'rgb(210, 210, 215)';
-const SHADE_MAX_OPACITY = 0.55;
-const SHADE_START = 'top 70%';
+// Delayed shade constants (0 until 20% covered, then builds smoothly)
+const SHADE_COLOR = 'rgb(90, 90, 96)';
+const SHADE_MAX_OPACITY = 0.8;
+const SHADE_START = 'top 80%';
 const SHADE_END = 'top top';
 
 /* ==========================================================================
@@ -85,14 +85,14 @@ export default function WhatWeDo() {
               { xPercent: 0, duration: 1, ease: MOVE_EASE },
               t
             );
-            // Delayed soft grey-white shade on Panel 01 image: 0 until 30% covered, then builds to SHADE_MAX_OPACITY
+            // Delayed shade on Panel 01 image: 0 until 20% covered, then builds to SHADE_MAX_OPACITY
             const heroShadeEl = trackEl.querySelector('.what-we-do-hero-shade');
             if (heroShadeEl) {
               tl.fromTo(
                 heroShadeEl,
                 { opacity: 0 },
-                { opacity: SHADE_MAX_OPACITY, duration: 0.7, ease: 'none' },
-                t + 0.3
+                { opacity: SHADE_MAX_OPACITY, duration: 0.8, ease: 'none' },
+                t + 0.2
               );
             }
             t += 1;
