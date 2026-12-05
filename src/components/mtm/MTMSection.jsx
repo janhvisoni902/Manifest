@@ -139,12 +139,12 @@ export default function MTMSection({ sequenceState }) {
         overflow: 'hidden'
       }}
     >
-      {/* Subtle dark backdrop overlay to guarantee text legibility over bg image */}
+      {/* Subtle dark vignette overlay to guarantee crisp text legibility over bg image */}
       <div
         style={{
           position: 'absolute',
           inset: 0,
-          backgroundColor: 'rgba(15, 16, 23, 0.45)',
+          background: 'radial-gradient(circle at 50% 45%, rgba(15, 16, 23, 0.5) 0%, rgba(15, 16, 23, 0.72) 100%)',
           pointerEvents: 'none',
           zIndex: 1
         }}
@@ -157,9 +157,9 @@ export default function MTMSection({ sequenceState }) {
           position: 'relative',
           zIndex: 2,
           textAlign: 'center',
-          maxWidth: '1200px',
+          maxWidth: '900px',
           margin: '0 auto',
-          paddingTop: 'clamp(4.5rem, 8vh, 6.5rem)',
+          paddingTop: '2.5rem',
           willChange: 'transform, opacity'
         }}
       >
@@ -169,13 +169,13 @@ export default function MTMSection({ sequenceState }) {
           className="animate-item"
           style={{
             fontFamily: 'var(--font-intro, sans-serif)',
-            fontSize: 'clamp(2.8rem, 6vw, 5.25rem)',
-            fontWeight: 900,
-            letterSpacing: '-0.04em',
-            lineHeight: 0.92,
+            fontSize: 'var(--fs-hero-title, clamp(2.5rem, 4.8vw, 4.5rem))',
+            fontWeight: 700,
+            letterSpacing: '-0.03em',
+            lineHeight: 1.04,
             color: '#FFFFFF',
             textTransform: 'uppercase',
-            margin: '0 0 1.5rem 0',
+            margin: '0 0 var(--space-hero-title-gap, 1.25rem) 0',
             opacity: 0,
             transform: 'translateY(30px)',
             willChange: 'transform, opacity'
@@ -190,12 +190,12 @@ export default function MTMSection({ sequenceState }) {
           className="animate-item"
           style={{
             fontFamily: 'var(--font-mono, monospace)',
-            fontSize: 'clamp(0.85rem, 1.4vw, 1.1rem)',
-            fontWeight: 700,
-            letterSpacing: '0.22em',
-            color: 'rgba(255, 255, 255, 0.88)',
+            fontSize: 'var(--fs-hero-tagline, clamp(0.78rem, 1.05vw, 0.92rem))',
+            fontWeight: 600,
+            letterSpacing: '0.2em',
+            color: 'rgba(255, 255, 255, 0.86)',
             textTransform: 'uppercase',
-            margin: 0,
+            margin: '0 0 var(--space-hero-body-gap, 1rem) 0',
             opacity: 0,
             transform: 'translateY(30px)',
             willChange: 'transform, opacity'
@@ -208,11 +208,11 @@ export default function MTMSection({ sequenceState }) {
           className="animate-item"
           style={{
             fontFamily: 'var(--font-body, sans-serif)',
-            fontSize: 'clamp(0.5rem, 1.4vw, 1.25rem)',
+            fontSize: 'var(--fs-hero-body, clamp(0.98rem, 1.2vw, 1.125rem))',
             lineHeight: 1.6,
             color: 'rgba(255, 255, 255, 0.78)',
-            maxWidth: '780px',
-            margin: '1.8rem auto 2.2rem auto',
+            maxWidth: '580px',
+            margin: '0 auto var(--space-hero-cta-gap, 2rem) auto',
             opacity: 0,
             transform: 'translateY(30px)',
             willChange: 'transform, opacity'
@@ -236,12 +236,12 @@ export default function MTMSection({ sequenceState }) {
               display: 'inline-flex',
               alignItems: 'center',
               gap: '10px',
-              padding: '1rem 2.5rem',
+              padding: '0.9rem 2.15rem',
               borderRadius: '9999px',
               fontFamily: 'var(--font-body)',
-              fontSize: '0.88rem',
-              fontWeight: 800,
-              letterSpacing: '0.12em',
+              fontSize: '0.8rem',
+              fontWeight: 700,
+              letterSpacing: '0.11em',
               textTransform: 'uppercase',
               textDecoration: 'none',
               cursor: 'pointer',

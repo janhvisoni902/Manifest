@@ -92,11 +92,14 @@ export default function Navbar({ onScheduleCall }) {
         aria-label="Main Navigation"
         style={{
           position: 'fixed',
-          top: '20px',
+          top: '18px',
           left: 0,
+          right: 0,
           width: '100%',
+          maxWidth: 'var(--nav-max-width, 1320px)',
+          margin: '0 auto',
           zIndex: 1000,
-          padding: '0 1.5rem',
+          padding: '0 2rem',
           display: 'flex',
           justifyContent: 'space-between',
           alignItems: 'center',
@@ -114,21 +117,23 @@ export default function Navbar({ onScheduleCall }) {
             pointerEvents: 'auto',
             display: 'inline-flex',
             alignItems: 'center',
+            height: 'var(--nav-pill-height, 46px)',
+            boxSizing: 'border-box',
             textDecoration: 'none',
-            fontSize: '1.25rem',
-            fontWeight: 800,
-            letterSpacing: '-0.03em',
+            fontSize: '1.05rem',
+            fontWeight: 700,
+            letterSpacing: '-0.025em',
             color: '#181818',
             fontFamily: 'var(--font-body)',
-            backgroundColor: 'rgba(255, 255, 255, 0.96)',
-            padding: '0.55rem 1.25rem',
+            backgroundColor: 'rgba(255, 255, 255, 0.9)',
+            padding: '0 1.25rem',
             borderRadius: '9999px',
-            boxShadow: '0 4px 20px rgba(0,0,0,0.06)',
+            boxShadow: '0 4px 16px rgba(0,0,0,0.06)',
             border: '1px solid rgba(0,0,0,0.08)'
           }}
         >
           <span>manifestTechmedia</span>
-          <span style={{ color: '#7A2331', fontSize: '1.5rem', lineHeight: 1 }}>.</span>
+          <span style={{ color: '#7A2331', fontSize: '1.35rem', lineHeight: 1 }}>.</span>
         </Link>
 
         {/* Desktop Nav Group: Links + Booking Button (hidden on mobile) */}
@@ -138,11 +143,13 @@ export default function Navbar({ onScheduleCall }) {
             pointerEvents: 'auto',
             display: 'inline-flex',
             alignItems: 'center',
-            gap: '1.5rem',
-            backgroundColor: 'rgba(255, 255, 255, 0.96)',
-            padding: '0.45rem 0.5rem 0.45rem 1.4rem',
+            height: 'var(--nav-pill-height, 46px)',
+            boxSizing: 'border-box',
+            gap: '1.35rem',
+            backgroundColor: 'rgba(255, 255, 255, 0.9)',
+            padding: '0 0.35rem 0 1.35rem',
             borderRadius: '9999px',
-            boxShadow: '0 6px 25px rgba(0, 0, 0, 0.08)',
+            boxShadow: '0 4px 16px rgba(0, 0, 0, 0.06)',
             border: '1px solid rgba(0, 0, 0, 0.08)'
           }}
         >
@@ -150,9 +157,9 @@ export default function Navbar({ onScheduleCall }) {
             style={{
               display: 'flex',
               listStyle: 'none',
-              gap: '1.5rem',
+              gap: '1.35rem',
               fontFamily: 'var(--font-body)',
-              fontSize: '0.85rem',
+              fontSize: '0.82rem',
               fontWeight: 600,
               margin: 0,
               padding: 0,
