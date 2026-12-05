@@ -809,26 +809,15 @@ a {
   cursor: pointer;
   transition: color 0.3s ease;
 }
-/* Navbar Book a Strategy Call button: white resting, maroon slide-in on hover */
+/* Navbar Book a Strategy Call button: compact dark pill inside frosted nav pill */
 #main-nav .btn-book {
-  background-color: #ffffff !important;
-  color: #181818 !important;
-  border: 1px solid rgba(0, 0, 0, 0.14) !important;
+  background-color: #141414 !important;
+  color: #ffffff !important;
+  border: none !important;
 }
 #main-nav .btn-book:focus-visible {
-  color: #ffffff !important;
-}
-@media (hover: hover) {
-  #main-nav .btn-book:hover {
-    color: #ffffff !important;
-    border-color: var(--color-accent-burgundy, #7A2331) !important;
-  }
-}
-@media (hover: none) {
-  #main-nav .btn-book:active {
-    color: #ffffff !important;
-    border-color: var(--color-accent-burgundy, #7A2331) !important;
-  }
+  outline: 2px solid #141414;
+  outline-offset: 2px;
 }
 .btn-book::before {
   content: '';
@@ -845,15 +834,27 @@ a {
   background-color: #ffffff !important;
   color: #141414 !important;
   border: 1px solid rgba(255, 255, 255, 0.9) !important;
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.4), 0 10px 40px rgba(255, 255, 255, 0.15) !important;
+  transition: transform 200ms ease-out, box-shadow 200ms ease-out, color 200ms ease-out, border-color 200ms ease-out;
+}
+.btn-book--on-dark .cta-arrow {
+  transition: transform 200ms ease-out;
 }
 .btn-book--on-dark:focus-visible {
   color: #ffffff !important;
   border-color: var(--color-accent-burgundy, #7A2331) !important;
+  outline: 2px solid #ffffff;
+  outline-offset: 4px;
 }
 @media (hover: hover) {
   .btn-book--on-dark:hover {
     color: #ffffff !important;
     border-color: var(--color-accent-burgundy, #7A2331) !important;
+    transform: translateY(-2px);
+    box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.65), 0 14px 48px rgba(255, 255, 255, 0.28) !important;
+  }
+  .btn-book--on-dark:hover .cta-arrow {
+    transform: translateX(3px);
   }
 }
 @media (hover: none) {

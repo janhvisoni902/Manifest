@@ -117,19 +117,21 @@ export default function Navbar({ onScheduleCall }) {
             pointerEvents: 'auto',
             display: 'inline-flex',
             alignItems: 'center',
-            height: 'var(--nav-pill-height, 46px)',
+            height: '42px',
             boxSizing: 'border-box',
             textDecoration: 'none',
-            fontSize: '1.05rem',
+            fontSize: '1rem',
             fontWeight: 700,
             letterSpacing: '-0.025em',
             color: '#181818',
             fontFamily: 'var(--font-body)',
-            backgroundColor: 'rgba(255, 255, 255, 0.9)',
-            padding: '0 1.25rem',
+            backgroundColor: 'rgba(255, 255, 255, 0.88)',
+            backdropFilter: 'blur(14px)',
+            WebkitBackdropFilter: 'blur(14px)',
+            padding: '0 1rem',
             borderRadius: '9999px',
-            boxShadow: '0 4px 16px rgba(0,0,0,0.06)',
-            border: '1px solid rgba(0,0,0,0.08)'
+            boxShadow: '0 8px 32px rgba(0, 0, 0, 0.28)',
+            border: '1px solid rgba(255, 255, 255, 0.35)'
           }}
         >
           <span>manifestTechmedia</span>
@@ -143,14 +145,16 @@ export default function Navbar({ onScheduleCall }) {
             pointerEvents: 'auto',
             display: 'inline-flex',
             alignItems: 'center',
-            height: 'var(--nav-pill-height, 46px)',
+            height: '42px',
             boxSizing: 'border-box',
-            gap: '1.35rem',
-            backgroundColor: 'rgba(255, 255, 255, 0.9)',
-            padding: '0 0.35rem 0 1.35rem',
+            gap: '1.25rem',
+            backgroundColor: 'rgba(255, 255, 255, 0.88)',
+            backdropFilter: 'blur(14px)',
+            WebkitBackdropFilter: 'blur(14px)',
+            padding: '0 0.25rem 0 1.1rem',
             borderRadius: '9999px',
-            boxShadow: '0 4px 16px rgba(0, 0, 0, 0.06)',
-            border: '1px solid rgba(0, 0, 0, 0.08)'
+            boxShadow: '0 8px 32px rgba(0, 0, 0, 0.28)',
+            border: '1px solid rgba(255, 255, 255, 0.35)'
           }}
         >
           <ul
@@ -203,12 +207,13 @@ export default function Navbar({ onScheduleCall }) {
             }}
             style={{
               borderRadius: '9999px',
-              padding: '0.6rem 1.3rem',
+              height: '34px',
+              padding: '0 1rem',
               fontFamily: 'var(--font-body)',
-              fontSize: '0.78rem',
-              fontWeight: 800,
-              letterSpacing: '0.08em',
-              backgroundColor: '#7A2331',
+              fontSize: '0.72rem',
+              fontWeight: 700,
+              letterSpacing: '0.06em',
+              backgroundColor: '#141414',
               color: '#ffffff',
               border: 'none',
               cursor: 'pointer',

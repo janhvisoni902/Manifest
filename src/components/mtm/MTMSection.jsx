@@ -139,12 +139,13 @@ export default function MTMSection({ sequenceState }) {
         overflow: 'hidden'
       }}
     >
-      {/* Subtle dark vignette overlay to guarantee crisp text legibility over bg image */}
+      {/* Soft radial gradient behind content + subtle edge vignette for crisp legibility */}
       <div
         style={{
           position: 'absolute',
           inset: 0,
-          background: 'radial-gradient(circle at 50% 45%, rgba(15, 16, 23, 0.5) 0%, rgba(15, 16, 23, 0.72) 100%)',
+          background:
+            'radial-gradient(ellipse 65% 65% at 50% 48%, rgba(0, 0, 0, 0.35) 0%, rgba(0, 0, 0, 0) 65%), radial-gradient(ellipse at center, transparent 55%, rgba(0, 0, 0, 0.25) 100%)',
           pointerEvents: 'none',
           zIndex: 1
         }}
@@ -158,8 +159,7 @@ export default function MTMSection({ sequenceState }) {
           zIndex: 2,
           textAlign: 'center',
           maxWidth: '900px',
-          margin: '0 auto',
-          paddingTop: '2.5rem',
+          margin: '-3.5vh auto 0 auto',
           willChange: 'transform, opacity'
         }}
       >
@@ -174,10 +174,11 @@ export default function MTMSection({ sequenceState }) {
             letterSpacing: '-0.03em',
             lineHeight: 1.04,
             color: '#FFFFFF',
+            textShadow: '0 2px 24px rgba(0, 0, 0, 0.35)',
             textTransform: 'uppercase',
-            margin: '0 0 var(--space-hero-title-gap, 1.25rem) 0',
+            margin: '0 0 16px 0',
             opacity: 0,
-            transform: 'translateY(30px)',
+            transform: 'translateY(12px)',
             willChange: 'transform, opacity'
           }}
         >
@@ -195,9 +196,9 @@ export default function MTMSection({ sequenceState }) {
             letterSpacing: '0.2em',
             color: 'rgba(255, 255, 255, 0.86)',
             textTransform: 'uppercase',
-            margin: '0 0 var(--space-hero-body-gap, 1rem) 0',
+            margin: '0 0 16px 0',
             opacity: 0,
-            transform: 'translateY(30px)',
+            transform: 'translateY(12px)',
             willChange: 'transform, opacity'
           }}
         >
@@ -211,10 +212,11 @@ export default function MTMSection({ sequenceState }) {
             fontSize: 'var(--fs-hero-body, clamp(0.98rem, 1.2vw, 1.125rem))',
             lineHeight: 1.6,
             color: 'rgba(255, 255, 255, 0.78)',
-            maxWidth: '580px',
-            margin: '0 auto var(--space-hero-cta-gap, 2rem) auto',
+            maxWidth: '620px',
+            textWrap: 'balance',
+            margin: '0 auto 32px auto',
             opacity: 0,
-            transform: 'translateY(30px)',
+            transform: 'translateY(12px)',
             willChange: 'transform, opacity'
           }}
         >
@@ -225,7 +227,7 @@ export default function MTMSection({ sequenceState }) {
           className="animate-item"
           style={{
             opacity: 0,
-            transform: 'translateY(30px)',
+            transform: 'translateY(12px)',
             willChange: 'transform, opacity'
           }}
         >
