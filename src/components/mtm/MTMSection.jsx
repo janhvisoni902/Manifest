@@ -168,7 +168,7 @@ export default function MTMSection({ sequenceState }) {
           ref={titleRef}
           className="animate-item"
           style={{
-            fontFamily: 'var(--font-intro, sans-serif)',
+            fontFamily: "'Familjen Grotesk', sans-serif",
             fontSize: 'var(--fs-hero-title, clamp(3.5rem, 6.8vw, 6.5rem))',
             fontWeight: 700,
             letterSpacing: '-0.03em',
