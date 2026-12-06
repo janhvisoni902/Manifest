@@ -87,7 +87,7 @@ export default function WhoWeWorkWith() {
         width: '100%',
         minHeight: 'auto',
         backgroundColor: '#1C1C1C',
-        color: '#E9E9E9',
+        color: '#EEEBE8',
         padding: 'clamp(96px, 12vw, 180px) 8vw clamp(96px, 12vw, 180px) 10vw',
         boxSizing: 'border-box'
       }}
@@ -107,7 +107,7 @@ export default function WhoWeWorkWith() {
             fontWeight: 700,
             lineHeight: 1.05,
             fontSize: 'clamp(2.5rem, 6vw, 6rem)',
-            color: '#E9E9E9',
+            color: '#EEEBE8',
             textAlign: 'left',
             margin: '0 0 clamp(72px, 9vw, 140px) 0'
           }}
@@ -151,7 +151,7 @@ export default function WhoWeWorkWith() {
               gap: '10px',
               padding: '0.9rem 2.2rem',
               borderRadius: '9999px',
-              backgroundColor: '#E9E9E9',
+              backgroundColor: '#EEEBE8',
               color: '#1A1A1A',
               fontFamily: 'var(--font-body)',
               fontSize: '0.8rem',
@@ -192,7 +192,7 @@ export default function WhoWeWorkWith() {
         }
 
         .who-we-work-card {
-          background-color: #E9E9E9;
+          background-color: #EEEBE8;
           border-radius: 28px;
           aspect-ratio: 2.2 / 1;
           min-height: 100px;

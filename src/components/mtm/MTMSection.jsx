@@ -139,13 +139,13 @@ export default function MTMSection({ sequenceState }) {
         overflow: 'hidden'
       }}
     >
-      {/* Soft radial gradient behind content + subtle edge vignette for crisp legibility */}
+      {/* Soft radial gradient + 20% base dim + subtle edge vignette for crisp legibility */}
       <div
         style={{
           position: 'absolute',
           inset: 0,
           background:
-            'radial-gradient(ellipse 65% 65% at 50% 48%, rgba(0, 0, 0, 0.35) 0%, rgba(0, 0, 0, 0) 65%), radial-gradient(ellipse at center, transparent 55%, rgba(0, 0, 0, 0.25) 100%)',
+            'linear-gradient(rgba(0, 0, 0, 0.2), rgba(0, 0, 0, 0.2)), radial-gradient(ellipse 65% 65% at 50% 48%, rgba(0, 0, 0, 0.35) 0%, rgba(0, 0, 0, 0) 65%), radial-gradient(ellipse at center, transparent 55%, rgba(0, 0, 0, 0.25) 100%)',
           pointerEvents: 'none',
           zIndex: 1
         }}
@@ -169,7 +169,7 @@ export default function MTMSection({ sequenceState }) {
           className="animate-item"
           style={{
             fontFamily: 'var(--font-intro, sans-serif)',
-            fontSize: 'var(--fs-hero-title, clamp(2.5rem, 4.8vw, 4.5rem))',
+            fontSize: 'var(--fs-hero-title, clamp(3.5rem, 6.8vw, 6.5rem))',
             fontWeight: 700,
             letterSpacing: '-0.03em',
             lineHeight: 1.04,
@@ -211,7 +211,7 @@ export default function MTMSection({ sequenceState }) {
             fontFamily: 'var(--font-body, sans-serif)',
             fontSize: 'var(--fs-hero-body, clamp(0.98rem, 1.2vw, 1.125rem))',
             lineHeight: 1.6,
-            color: 'rgba(255, 255, 255, 0.78)',
+            color: 'rgba(255, 255, 255, 0.92)',
             maxWidth: '620px',
             textWrap: 'balance',
             margin: '0 auto 32px auto',

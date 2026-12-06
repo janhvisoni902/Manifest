@@ -63,7 +63,7 @@ export default function WhyChooseUs() {
           <h2
             style={{
               fontFamily: 'var(--font-intro)',
-              fontSize: 'clamp(3.2rem, 7vw, 6.2rem)',
+              fontSize: 'clamp(3rem, 7vw, 6.2rem)',
               fontWeight: 900,
               letterSpacing: '-0.04em',
               lineHeight: 0.92,
@@ -134,16 +134,6 @@ export default function WhyChooseUs() {
             margin-top: -100svh !important;
             position: relative !important;
             z-index: 10 !important;
-          }
-          #why-choose-us::before {
-            content: '';
-            position: absolute;
-            top: -28px;
-            left: 0;
-            right: 0;
-            height: 28px;
-            background: linear-gradient(to top, rgba(0, 0, 0, 0.16), transparent);
-            pointer-events: none;
           }
         }
       `}</style>

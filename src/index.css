@@ -1,6 +1,6 @@
 :root {
   /* Colors */
-  --color-bg: #E9E9E9;        /* studio light grey matching photo frame background */
+  --color-bg: #EEEBE8;        /* warm studio light grey */
   --color-text: #181818;      /* dark neutral */
   --color-accent-burgundy: #7A2331;
   --color-accent-gold: #B08D57;
@@ -14,7 +14,7 @@
 
   /* Typography Scales */
   --fs-hero: clamp(2.8rem, 8vw, 7.5rem);
-  --fs-hero-title: clamp(2.5rem, 4.8vw, 4.5rem);
+  --fs-hero-title: clamp(3.3rem, 6.8vw, 6.25rem);
   --fs-hero-tagline: clamp(0.78rem, 1.05vw, 0.92rem);
   --fs-hero-body: clamp(0.98rem, 1.2vw, 1.125rem);
   --fs-h2: clamp(1.8rem, 4vw, 3.5rem);

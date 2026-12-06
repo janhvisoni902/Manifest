@@ -343,7 +343,6 @@ export default function WhatWeDo() {
             height: '100svh',
             zIndex: 2,
             backgroundColor: 'var(--color-bg)',
-            borderLeft: '1px solid rgba(0, 0, 0, 0.08)',
             display: 'flex',
             flexDirection: 'column',
             justifyContent: 'center',
@@ -383,7 +382,7 @@ export default function WhatWeDo() {
           </h2>
           <p
             style={{
-              fontSize: 'clamp(1.1rem, 2vw, 1.6rem)',
+              fontSize: 'clamp(0.9rem, 2vw, 1.6rem)',
               fontWeight: 400,
               lineHeight: 1.5,
               color: 'rgba(0, 0, 0, 0.72)',

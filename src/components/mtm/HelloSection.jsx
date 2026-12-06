@@ -113,7 +113,7 @@ export default function HelloSection() {
         width: '100%',
         height: '100vh',
         minHeight: '100svh',
-        backgroundColor: '#E2E2E2',
+        backgroundColor: 'var(--color-bg)',
         color: '#181818',
         display: 'flex',
         flexDirection: 'column',
