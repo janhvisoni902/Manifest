@@ -82,7 +82,7 @@ export default function WhatWeDo() {
             tl.fromTo(
               panel,
               { xPercent: 100 },
-              { xPercent: 0, duration: 1, ease: MOVE_EASE },
+              { xPercent: 0, duration: 1, ease: MOVE_EASE, force3D: true },
               t
             );
             // Delayed shade on Panel 01 image: 0 until 20% covered, then builds to SHADE_MAX_OPACITY
@@ -114,12 +114,10 @@ export default function WhatWeDo() {
           end: () => '+=' + tl.duration() * UNIT(),
           pin: true,
           pinSpacing: true,
-          scrub: 1,
+          scrub: true,
+          anticipatePin: 1,
           animation: tl,
-          invalidateOnRefresh: true,
-          onRefresh: () => {
-            if (window.lenis) window.lenis.resize();
-          }
+          invalidateOnRefresh: true
         });
 
         const centerPx = (i) => st.start + (centers[i] / tl.duration()) * (st.end - st.start);
@@ -160,7 +158,7 @@ export default function WhatWeDo() {
           setTimeout(() => { snapping = false; }, dur * 1000 + 60);
         };
         const onScroll = () => {
-          if (snapping) return;
+          if (snapping || !st.isActive) return;
           clearTimeout(snapTimer);
           snapTimer = setTimeout(settle, SNAP_DELAY_MS);
         };
@@ -347,7 +345,8 @@ export default function WhatWeDo() {
             flexDirection: 'column',
             justifyContent: 'center',
             padding: '0 clamp(2rem, 8vw, 10rem)',
-            boxSizing: 'border-box'
+            boxSizing: 'border-box',
+            willChange: 'transform'
           }}
         >
           <span

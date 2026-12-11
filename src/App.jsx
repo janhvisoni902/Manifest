@@ -24,7 +24,9 @@ const PrivacyPage = lazy(() => import('./pages/PrivacyPage'));
 const TermsPage = lazy(() => import('./pages/TermsPage'));
 const IndustryDetailPage = lazy(() => import('./pages/IndustryDetailPage'));
 
-const LENIS_LERP = 0.06; // Tune: 0.06 floatier, 0.1 snappier
+const LENIS_LERP = 0.05; // Tune: lower = slower, floatier glide; higher = snappier
+const LENIS_WHEEL_MULTIPLIER = 0.6;
+const LENIS_TOUCH_MULTIPLIER = 1.2;
 
 function AppContent() {
   const { pathname } = useRouter();
@@ -53,25 +55,31 @@ function AppContent() {
     }
   }, []);
 
-  // Save scroll position for the current path (debounced to avoid sync storage I/O per scroll frame)
+  // Save scroll position for the current path (throttled to avoid timer churn per scroll frame)
   useEffect(() => {
     let saveTimer = null;
+    const persistScroll = () => {
+      try {
+        const y = window.scrollY || document.documentElement.scrollTop || 0;
+        sessionStorage.setItem(`manifest_scroll_${pathname}`, String(y));
+      } catch {
+        /* ignore */
+      }
+    };
     const handleScroll = () => {
-      if (saveTimer) clearTimeout(saveTimer);
+      if (saveTimer !== null) return;
       saveTimer = setTimeout(() => {
-        try {
-          const y = window.scrollY || document.documentElement.scrollTop || 0;
-          sessionStorage.setItem(`manifest_scroll_${pathname}`, String(y));
-        } catch {
-          /* ignore */
-        }
-      }, 150);
+        saveTimer = null;
+        persistScroll();
+      }, 250);
     };
 
     window.addEventListener('scroll', handleScroll, { passive: true });
+    window.addEventListener('pagehide', persistScroll);
     return () => {
-      if (saveTimer) clearTimeout(saveTimer);
+      if (saveTimer !== null) clearTimeout(saveTimer);
       window.removeEventListener('scroll', handleScroll);
+      window.removeEventListener('pagehide', persistScroll);
     };
   }, [pathname]);
 
@@ -137,8 +145,8 @@ function AppContent() {
       orientation: 'vertical',
       gestureOrientation: 'vertical',
       smoothWheel: !prefersReduced,
-      wheelMultiplier: 1,
-      touchMultiplier: 2
+      wheelMultiplier: prefersReduced ? 1 : LENIS_WHEEL_MULTIPLIER,
+      touchMultiplier: prefersReduced ? 1 : LENIS_TOUCH_MULTIPLIER
     });
 
     lenisRef.current = lenis;
@@ -149,7 +157,7 @@ function AppContent() {
     const tick = (time) => {
       lenis.raf(time * 1000);
     };
-    gsap.ticker.add(tick);
+    gsap.ticker.add(tick, false, true);
     gsap.ticker.lagSmoothing(0);
 
     const cleanupRefresh = initGlobalRefreshListeners();
@@ -163,7 +171,7 @@ function AppContent() {
         if (lenisRef.current) {
           lenisRef.current.options.smoothWheel = !e.matches;
           lenisRef.current.options.lerp = e.matches ? 1 : LENIS_LERP;
-          lenisRef.current.options.wheelMultiplier = 1;
+          lenisRef.current.options.wheelMultiplier = e.matches ? 1 : LENIS_WHEEL_MULTIPLIER;
         }
       };
       if (motionQuery.addEventListener) {

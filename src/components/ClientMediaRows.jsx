@@ -2,6 +2,7 @@ import React, { useCallback, useEffect, useLayoutEffect, useRef, useState } from
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { assetUrl } from '../lib/router';
+import { debouncedRefresh } from '../lib/refresh';
 import { videos, messages, dashboards } from '../data/clientMedia';
 import TestimonialModal from './TestimonialModal';
 import './clientMediaRows.css';
@@ -160,7 +161,7 @@ function Strip({ label, loop, pausedRef, className, children }) {
   );
 }
 
-function ShotItem({ src, alt, w, h, kind, onLoad }) {
+function ShotItem({ src, alt, w, h, kind }) {
   return (
     <li className={`cmr-item cmr-item--${kind}`}>
       {src ? (
@@ -173,7 +174,6 @@ function ShotItem({ src, alt, w, h, kind, onLoad }) {
           loading="lazy"
           decoding="async"
           draggable="false"
-          onLoad={onLoad}
         />
       ) : (
         <div className="cmr-block" />
@@ -182,13 +182,13 @@ function ShotItem({ src, alt, w, h, kind, onLoad }) {
   );
 }
 
-function LoopStrip({ label, items, kind, alt, w, h, onLoad }) {
+function LoopStrip({ label, items, kind, alt, w, h }) {
   return (
     <Strip label={label} loop className={`cmr-strip--${kind}`}>
       <div className="cmr-track">
         <ul className="cmr-set" data-set>
           {items.map((src, i) => (
-            <ShotItem key={i} src={src} alt={alt} w={w} h={h} kind={kind} onLoad={onLoad} />
+            <ShotItem key={i} src={src} alt={alt} w={w} h={h} kind={kind} />
           ))}
         </ul>
         <ul className="cmr-set" data-set aria-hidden="true" inert>
@@ -295,10 +295,8 @@ function VideoCard({ video, index, onOpenModal, hoveredIndex, setHoveredIndex })
                 bottom: '12px',
                 left: '12px',
                 zIndex: 3,
-                backgroundColor: 'rgba(0, 0, 0, 0.75)',
+                backgroundColor: 'rgba(0, 0, 0, 0.85)',
                 color: '#FFFFFF',
-                backdropFilter: 'blur(8px)',
-                WebkitBackdropFilter: 'blur(8px)',
                 padding: '6px 12px',
                 borderRadius: '9999px',
                 fontFamily: 'var(--font-mono, monospace)',
@@ -512,7 +510,6 @@ function Dashboards({ onChange }) {
                   alt="Ad dashboard screenshot"
                   w={1600}
                   h={1000}
-                  onLoad={onChange}
                 />
               </div>
             </div>
@@ -526,7 +523,7 @@ function Dashboards({ onChange }) {
 export default function ClientMediaRows() {
   const rootRef = useRef(null);
   const refresh = useCallback(() => {
-    requestAnimationFrame(() => ScrollTrigger.refresh());
+    debouncedRefresh(150);
   }, []);
 
   useEffect(() => {
@@ -578,7 +575,7 @@ export default function ClientMediaRows() {
       <div className="cmr-row">
         <div className="cmr-label"><span className="cmr-num">02</span><span>Messages</span></div>
         <div className="cmr-bleed">
-          <LoopStrip label="Client messages" items={msgItems} kind="msg" alt="Client message screenshot" w={900} h={1600} onLoad={refresh} />
+          <LoopStrip label="Client messages" items={msgItems} kind="msg" alt="Client message screenshot" w={900} h={1600} />
         </div>
       </div>
 

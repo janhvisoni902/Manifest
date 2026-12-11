@@ -5,7 +5,7 @@ let debouncedTimer = null;
 export function debouncedRefresh(delayMs = 150) {
   if (debouncedTimer) clearTimeout(debouncedTimer);
   debouncedTimer = setTimeout(() => {
-    if (window.lenis) window.lenis.resize();
+    if (window.lenis?.dimensions) window.lenis.dimensions.resize();
     ScrollTrigger.refresh();
   }, delayMs);
 }

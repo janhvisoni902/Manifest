@@ -8,35 +8,61 @@ export default function MobileStickyBar({ onScheduleCall }) {
   const [scrolledPastHero, setScrolledPastHero] = useState(false);
   const [footerInView, setFooterInView] = useState(false);
 
-  // Monitor scroll position to show bar after hero scrolls past
+  // Monitor scroll position on mobile viewports only to show bar after hero scrolls past
   useEffect(() => {
-    if (typeof window === 'undefined') return;
+    if (typeof window === 'undefined' || !window.matchMedia) return;
+
+    const mq = window.matchMedia('(max-width: 767px)');
+    let rafId = null;
+    let listening = false;
 
     const evaluateScroll = () => {
+      rafId = null;
       const scrollY = window.scrollY || document.documentElement.scrollTop;
-      // After hero scrolls past: threshold ~400px or 60% of viewport height
       const threshold = Math.min(window.innerHeight * 0.65, 450);
-      setScrolledPastHero(scrollY > threshold);
+      const next = scrollY > threshold;
+      setScrolledPastHero((prev) => (prev === next ? prev : next));
     };
 
-    evaluateScroll();
-    window.addEventListener('scroll', evaluateScroll, { passive: true });
+    const onScroll = () => {
+      if (rafId !== null) return;
+      rafId = window.requestAnimationFrame(evaluateScroll);
+    };
 
-    let lenisTimer = null;
-    const bindLenis = () => {
-      if (window.lenis) {
-        window.lenis.on('scroll', evaluateScroll);
-      } else {
-        lenisTimer = setTimeout(bindLenis, 250);
+    const syncListeners = () => {
+      if (mq.matches && !listening) {
+        evaluateScroll();
+        window.addEventListener('scroll', onScroll, { passive: true });
+        listening = true;
+      } else if (!mq.matches && listening) {
+        window.removeEventListener('scroll', onScroll);
+        if (rafId !== null) {
+          window.cancelAnimationFrame(rafId);
+          rafId = null;
+        }
+        listening = false;
+        setScrolledPastHero(false);
       }
     };
-    bindLenis();
+
+    syncListeners();
+    if (mq.addEventListener) {
+      mq.addEventListener('change', syncListeners);
+    } else if (mq.addListener) {
+      mq.addListener(syncListeners);
+    }
 
     return () => {
-      window.removeEventListener('scroll', evaluateScroll);
-      if (lenisTimer) clearTimeout(lenisTimer);
-      if (window.lenis) {
-        window.lenis.off('scroll', evaluateScroll);
+      if (listening) {
+        window.removeEventListener('scroll', onScroll);
+      }
+      if (rafId !== null) {
+        window.cancelAnimationFrame(rafId);
+      }
+      if (mq.removeEventListener) {
+        mq.removeEventListener('change', syncListeners);
+      } else if (mq.removeListener) {
+        mq.removeListener(syncListeners);
       }
     };
   }, [pathname]);

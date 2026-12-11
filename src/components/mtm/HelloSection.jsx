@@ -2,7 +2,7 @@ import React, { useEffect, useRef } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { isDebugMode } from '../../lib/hitch';
-import { sceneFactor, scaleScrub } from '../../lib/scrollPace';
+import { sceneFactor } from '../../lib/scrollPace';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -58,7 +58,7 @@ export default function HelloSection() {
             end: getEndDistance,
             pin: true,
             pinSpacing: true,
-            scrub: scaleScrub(0.5),
+            scrub: true,
             anticipatePin: 1,
             invalidateOnRefresh: true,
             markers: DEBUG
@@ -74,31 +74,7 @@ export default function HelloSection() {
       }
     );
 
-    // Refresh ScrollTrigger when document fonts complete loading
-    if (typeof document !== 'undefined' && document.fonts && document.fonts.ready) {
-      document.fonts.ready.then(() => {
-        ScrollTrigger.refresh();
-      });
-    }
-
-    // Debounced refresh for resize, orientationchange, fullscreenchange (~150ms)
-    let resizeTimer;
-    const handleResizeOrChange = () => {
-      clearTimeout(resizeTimer);
-      resizeTimer = setTimeout(() => {
-        ScrollTrigger.refresh();
-      }, 150);
-    };
-
-    window.addEventListener('resize', handleResizeOrChange);
-    window.addEventListener('orientationchange', handleResizeOrChange);
-    document.addEventListener('fullscreenchange', handleResizeOrChange);
-
     return () => {
-      clearTimeout(resizeTimer);
-      window.removeEventListener('resize', handleResizeOrChange);
-      window.removeEventListener('orientationchange', handleResizeOrChange);
-      document.removeEventListener('fullscreenchange', handleResizeOrChange);
       mm.revert();
     };
   }, []);
@@ -162,7 +138,6 @@ export default function HelloSection() {
                 style={{
                   display: 'inline-block',
                   opacity: 0.2,
-                  willChange: 'opacity',
                   color: item.text === 'HELLO,' ? 'var(--color-accent-burgundy, #7A2331)' : '#181818'
                 }}
               >
@@ -199,8 +174,7 @@ export default function HelloSection() {
                 aria-hidden="true"
                 style={{
                   display: 'inline-block',
-                  opacity: 0.2,
-                  willChange: 'opacity'
+                  opacity: 0.2
                 }}
               >
                 {word}
@@ -214,7 +188,6 @@ export default function HelloSection() {
       <style>{`
         .hello-word {
           opacity: 0.2;
-          will-change: opacity;
           transition: none;
         }
         @media (max-width: 540px) {

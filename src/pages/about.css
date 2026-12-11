@@ -1,0 +1,284 @@
+.ab-page {
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  min-height: 100vh;
+  width: 100%;
+  --ab-pad: clamp(1.25rem, 4vw, 4rem);
+  --ab-rule: rgba(0, 0, 0, 0.15);
+  --ab-muted: rgba(0, 0, 0, 0.72);
+  --ab-subtle: rgba(0, 0, 0, 0.55);
+}
+
+/* ---------- Hero ---------- */
+.ab-hero {
+  min-height: 100svh;
+  padding: clamp(6rem, 10vh, 8rem) var(--ab-pad) clamp(4rem, 8vh, 6rem);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: clamp(2rem, 5vh, 3.5rem);
+  border-bottom: 1px solid var(--ab-rule);
+  background-color: var(--color-bg);
+}
+
+.ab-h1 {
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: clamp(4.25rem, 15vw, 14rem);
+  line-height: 0.88;
+  letter-spacing: -0.045em;
+  color: var(--color-text);
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 0.22em;
+  margin: 0;
+}
+
+.ab-h1-line {
+  display: inline-block;
+  overflow: hidden;
+  padding-bottom: 0.08em;
+}
+
+.ab-h1-word {
+  display: inline-block;
+}
+
+.ab-dot,
+.ab-accent {
+  color: var(--color-accent-burgundy);
+}
+
+/* ---------- Founding Statement ---------- */
+.ab-statement-section {
+  padding: clamp(6rem, 16vh, 11rem) var(--ab-pad);
+  border-bottom: 1px solid var(--ab-rule);
+  background-color: var(--color-bg);
+}
+
+.ab-statement {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(2.1rem, 5.2vw, 4.8rem);
+  line-height: 1.04;
+  letter-spacing: -0.035em;
+  color: var(--color-text);
+  max-width: 18ch;
+  text-wrap: balance;
+  margin: 0;
+}
+
+/* ---------- Founders ---------- */
+.ab-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.ab-row {
+  position: relative;
+  padding: 0 var(--ab-pad);
+}
+
+.ab-rule {
+  position: absolute;
+  top: 0;
+  left: var(--ab-pad);
+  right: var(--ab-pad);
+  height: 1px;
+  background-color: var(--ab-rule);
+  transition: background-color 0.25s ease;
+}
+
+.ab-row:first-child .ab-rule {
+  display: none;
+}
+
+.ab-row-inner {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  column-gap: clamp(1rem, 2vw, 2rem);
+  padding: clamp(4rem, 10vh, 7rem) 0;
+  align-items: start;
+}
+
+.ab-aside {
+  grid-column: 1 / span 4;
+}
+
+.ab-label {
+  display: flex;
+  align-items: baseline;
+  gap: 1.1em;
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--color-text);
+}
+
+.ab-num {
+  color: var(--ab-subtle);
+  font-weight: 400;
+  transition: color 0.25s ease;
+}
+
+.ab-title {
+  color: var(--color-text);
+}
+
+.ab-avatar {
+  margin-top: 1.5rem;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background-color: var(--color-text);
+  color: var(--color-bg);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-mono);
+  font-size: 1.1rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+.ab-body {
+  grid-column: 5 / span 8;
+}
+
+.ab-name {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(2rem, 4.2vw, 3.8rem);
+  line-height: 1.02;
+  letter-spacing: -0.03em;
+  color: var(--color-text);
+  margin: 0 0 0.85rem 0;
+}
+
+.ab-role {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--ab-subtle);
+  margin: 0 0 1.75rem 0;
+  text-wrap: balance;
+}
+
+.ab-bio {
+  font-family: var(--font-body);
+  font-weight: 400;
+  font-size: var(--fs-body);
+  line-height: 1.65;
+  color: var(--ab-muted);
+  max-width: 56ch;
+  margin: 0 0 2.25rem 0;
+}
+
+.ab-stats {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.5rem 2.5rem;
+  max-width: 56ch;
+  border-top: 1px solid var(--ab-rule);
+  padding-top: 1.5rem;
+}
+
+.ab-stat-value {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(1.5rem, 2.5vw, 2.2rem);
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  color: var(--color-text);
+  margin-bottom: 0.3rem;
+}
+
+.ab-stat-label {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--ab-subtle);
+}
+
+/* ---------- Closing ---------- */
+.ab-closing-section {
+  position: relative;
+  padding: clamp(4.5rem, 12vh, 8rem) var(--ab-pad);
+}
+
+.ab-rule-static {
+  position: absolute;
+  top: 0;
+  left: var(--ab-pad);
+  right: var(--ab-pad);
+  height: 1px;
+  background-color: var(--ab-rule);
+}
+
+.ab-closing {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.ab-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  border-radius: 9999px;
+  padding: 0.85rem 1.8rem;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-decoration: none;
+}
+
+.ab-cta:focus-visible {
+  outline: 2px solid var(--color-text);
+  outline-offset: 3px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .ab-row:hover .ab-rule {
+    background-color: var(--color-text);
+  }
+  .ab-row:hover .ab-num {
+    color: var(--color-accent-burgundy);
+  }
+}
+
+/* ---------- Mobile ---------- */
+@media (max-width: 767px) {
+  .ab-row-inner {
+    display: block;
+    padding: clamp(3rem, 8vh, 4.5rem) 0;
+  }
+
+  .ab-aside {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .ab-avatar {
+    margin-top: 0;
+    width: 48px;
+    height: 48px;
+    font-size: 0.95rem;
+  }
+
+  .ab-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.25rem;
+  }
+}

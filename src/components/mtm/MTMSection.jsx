@@ -3,7 +3,6 @@ import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { playIntro } from '../../lib/animations';
 import { Link, assetUrl } from '../../lib/router';
-import { scaleScrub } from '../../lib/scrollPace';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -103,7 +102,7 @@ export default function MTMSection({ sequenceState }) {
             trigger: el,
             start: 'top top',
             end: 'bottom top',
-            scrub: scaleScrub(0.5),
+            scrub: true,
             markers: DEBUG,
             invalidateOnRefresh: true
           }

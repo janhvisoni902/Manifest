@@ -106,7 +106,8 @@ export default function Navbar({ onScheduleCall }) {
           pointerEvents: 'none',
           boxSizing: 'border-box',
           transform: (mobileMenuOpen || visible) ? 'translateY(0)' : 'translateY(calc(-100% - 40px))',
-          transition: 'transform 0.35s cubic-bezier(0.16, 1, 0.3, 1)'
+          transition: 'transform 0.35s cubic-bezier(0.16, 1, 0.3, 1)',
+          willChange: 'transform'
         }}
       >
         {/* Brand Logo Far Left */}
@@ -125,12 +126,10 @@ export default function Navbar({ onScheduleCall }) {
             letterSpacing: '-0.025em',
             color: '#181818',
             fontFamily: 'var(--font-body)',
-            backgroundColor: 'rgba(255, 255, 255, 0.88)',
-            backdropFilter: 'blur(14px)',
-            WebkitBackdropFilter: 'blur(14px)',
+            backgroundColor: 'rgba(255, 255, 255, 0.96)',
             padding: '0 1rem',
             borderRadius: '9999px',
-            boxShadow: '0 8px 32px rgba(0, 0, 0, 0.28)',
+            boxShadow: '0 6px 24px rgba(0, 0, 0, 0.16)',
             border: '1px solid rgba(255, 255, 255, 0.35)'
           }}
         >
@@ -148,12 +147,10 @@ export default function Navbar({ onScheduleCall }) {
             height: '42px',
             boxSizing: 'border-box',
             gap: '1.25rem',
-            backgroundColor: 'rgba(255, 255, 255, 0.88)',
-            backdropFilter: 'blur(14px)',
-            WebkitBackdropFilter: 'blur(14px)',
+            backgroundColor: 'rgba(255, 255, 255, 0.96)',
             padding: '0 0.25rem 0 1.1rem',
             borderRadius: '9999px',
-            boxShadow: '0 8px 32px rgba(0, 0, 0, 0.28)',
+            boxShadow: '0 6px 24px rgba(0, 0, 0, 0.16)',
             border: '1px solid rgba(255, 255, 255, 0.35)'
           }}
         >
@@ -246,9 +243,7 @@ export default function Navbar({ onScheduleCall }) {
             display: 'none',
             alignItems: 'center',
             gap: '6px',
-            backgroundColor: 'rgba(255, 255, 255, 0.92)',
-            backdropFilter: 'blur(16px)',
-            WebkitBackdropFilter: 'blur(16px)',
+            backgroundColor: 'rgba(255, 255, 255, 0.96)',
             padding: '0.55rem 1.1rem',
             borderRadius: '9999px',
             boxShadow: '0 4px 20px rgba(0,0,0,0.06)',
