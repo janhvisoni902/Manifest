@@ -74,26 +74,71 @@ function VideoCard({ video, index, onOpenModal, hoveredIndex, setHoveredIndex })
   const ref = useRef(null);
   const hasVideo = Boolean(video.src);
   const isHovered = hoveredIndex === index;
+  const [isMuted, setIsMuted] = useState(false);
+  const [userMuted, setUserMuted] = useState(false);
+
+  useEffect(() => {
+    const el = ref.current;
+    if (!el || !hasVideo) return;
+    const sync = () => setIsMuted(userMuted || (!el.paused && el.muted));
+    el.addEventListener('volumechange', sync);
+    el.addEventListener('play', sync);
+    el.addEventListener('pause', sync);
+    return () => {
+      el.removeEventListener('volumechange', sync);
+      el.removeEventListener('play', sync);
+      el.removeEventListener('pause', sync);
+    };
+  }, [hasVideo, userMuted]);
 
   useEffect(() => {
     const el = ref.current;
     if (!el || !hasVideo) return;
 
     if (isHovered) {
+      if (userMuted) {
+        el.muted = true;
+        setIsMuted(true);
+        el.play().catch(() => {});
+        return;
+      }
       el.muted = false;
       el.volume = 1;
       const playPromise = el.play();
       if (playPromise !== undefined) {
-        playPromise.catch(() => {
-          el.muted = true;
-          el.play().catch(() => {});
-        });
+        playPromise
+          .then(() => {
+            setIsMuted(el.muted);
+          })
+          .catch(() => {
+            el.muted = true;
+            setIsMuted(true);
+            el.play().catch(() => {});
+          });
       }
     } else {
-      el.muted = true;
       el.pause();
+      setIsMuted(userMuted);
     }
-  }, [isHovered, hasVideo]);
+  }, [isHovered, hasVideo, userMuted]);
+
+  const handleToggleSound = (e) => {
+    e.stopPropagation();
+    const el = ref.current;
+    if (!el || !hasVideo) return;
+    if (isMuted) {
+      setUserMuted(false);
+      setHoveredIndex(index);
+      el.muted = false;
+      el.volume = 1;
+      el.play().catch(() => {});
+      setIsMuted(false);
+    } else {
+      setUserMuted(true);
+      el.muted = true;
+      setIsMuted(true);
+    }
+  };
 
   const handleMouseEnter = () => {
     setHoveredIndex(index);
@@ -150,12 +195,47 @@ function VideoCard({ video, index, onOpenModal, hoveredIndex, setHoveredIndex })
               ref={ref}
               src={assetUrl(video.src)}
               poster={video.poster ? assetUrl(video.poster) : undefined}
-              muted
               loop
               playsInline
               preload="metadata"
               style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }}
             />
+
+            {/* Sound / Mute Toggle Button */}
+            <button
+              type="button"
+              onClick={handleToggleSound}
+              onKeyDown={(e) => e.stopPropagation()}
+              aria-label={isMuted ? 'Unmute video' : 'Mute video'}
+              aria-pressed={!isMuted}
+              style={{
+                position: 'absolute',
+                top: '12px',
+                right: '12px',
+                zIndex: 4,
+                width: '38px',
+                height: '38px',
+                borderRadius: '50%',
+                backgroundColor: 'rgba(0, 0, 0, 0.72)',
+                border: '1px solid rgba(255, 255, 255, 0.25)',
+                color: '#FFFFFF',
+                cursor: 'pointer',
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+                padding: 0
+              }}
+            >
+              {isMuted ? (
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M3 9v6h4l5 5V4L7 9H3zm13.59 3L19 9.59 17.59 8.17 15.17 10.6 12.76 8.17 11.34 9.59 13.76 12l-2.42 2.41 1.42 1.42 2.41-2.42 2.42 2.42L19 14.41 16.59 12z" />
+                </svg>
+              ) : (
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3A4.5 4.5 0 0 0 14 7.97v8.05A4.47 4.47 0 0 0 16.5 12zM14 3.23v2.06a7 7 0 0 1 0 13.42v2.06a9 9 0 0 0 0-17.54z" />
+                </svg>
+              )}
+            </button>
 
             {/* Expand / Open Bigger Prompt */}
             <div

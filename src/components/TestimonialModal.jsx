@@ -100,6 +100,8 @@ export default function TestimonialModal({ isOpen, onClose, testimonial }) {
     if (!videoEl) return;
 
     if (!prefersReduced) {
+      videoEl.muted = false;
+      videoEl.volume = 1;
       const playPromise = videoEl.play();
       if (playPromise !== undefined) {
         playPromise.catch((_err) => {
